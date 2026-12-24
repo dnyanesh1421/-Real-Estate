@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebula Nest | Find your home in Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Runiga";src:local("Runiga"),url("Runiga.woff2") format("woff2"),url("Runiga.otf") format("opentype");font-display:swap}
+:root{color-scheme:light;--blue:#2f7fd6;--peach:#7cc4ff;--bg:#f1f5fb;--card:#fff;--text:#0a1633;--soft:#53607e;--line:#d8e1f0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#030817;--card:#0b1530;--text:#eef4ff;--soft:#9fb0d0;--line:#1c2b52}}
+*{box-sizing:border-box;margin:0}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+header{color:#fff;padding:22px 0 0;overflow:hidden;text-align:center;background:radial-gradient(ellipse 70% 22% at 80% 22%,#62b6ffcc,transparent 70%),radial-gradient(ellipse 60% 55% at 55% 48%,#1265b8aa,transparent 70%),linear-gradient(160deg,#01030c 20%,#072456 65%,#020a22)}
+nav{display:flex;justify-content:space-between}
+nav a{color:inherit;text-decoration:none}
+h1,h2,h3,.price{font-family:Runiga,Gloock,Georgia,serif;font-weight:400}
+h1{font-size:clamp(2.8rem,11vw,6.5rem);line-height:1.1;margin:64px 0 8px;white-space:nowrap}
+.swash{display:block;width:min(420px,70%);margin:-6px auto 14px}
+.home{display:block;width:min(720px,100%);margin:36px auto 0}
+h2{margin:48px 0 4px;font-size:2rem}
+.note{color:var(--soft)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:1.35rem}
+.card .top{height:2px;background:linear-gradient(90deg,var(--blue),transparent);margin-bottom:16px}
+.price{font-size:1.7rem;margin:10px 0}
+.btn{display:block;text-align:center;background:#0b2a63;color:#fff;padding:12px;border-radius:30px;text-decoration:none;margin-top:16px}
+a:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+footer{background:#020a22;color:#eef4ff;margin-top:56px;padding:36px 0}
+footer a{color:inherit}
+
+/* premium layer */
+:root,:root{color-scheme:dark;--bg:#030817;--card:#08122b;--text:#f3f0e9;--soft:#9ca9c6;--line:#ffffff1c;--gold:#d8bd8a;--peach:#d8bd8a}
+html{scroll-behavior:smooth}
+body{font-weight:300;letter-spacing:.01em}
+.wrap{max-width:1120px;padding:0 28px}
+header{background:radial-gradient(ellipse 75% 16% at 82% 24%,#62b6ff99,transparent 70%),radial-gradient(ellipse 55% 55% at 55% 50%,#1265b877,transparent 70%),linear-gradient(180deg,#01030c,#061c47 70%,var(--bg))}
+nav{font-weight:400;border-bottom:1px solid var(--line);padding-bottom:18px}
+nav a:first-child{font:1.25rem Runiga,Gloock,serif}
+h1{margin-top:96px;letter-spacing:-.015em}
+header p{font-size:1.15rem;color:#c7d3ee}
+.cta{display:inline-block;margin-top:28px;padding:13px 34px;border:1px solid var(--gold);border-radius:40px;color:var(--gold);text-decoration:none}
+.cta:hover,.btn:hover{background:var(--gold);color:#061028}
+.home{width:min(900px,100%);margin-top:56px}
+h2{font-size:clamp(2rem,5vw,2.8rem);margin-top:88px}
+.grid{gap:28px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-top:32px}
+.card{padding:0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s}
+.card:hover{border-color:var(--gold)}
+.art{display:block;width:100%;background:linear-gradient(165deg,#020717,#12488a)}
+.body{padding:24px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.6rem}
+.price{color:var(--gold);margin:18px 0 4px}
+.btn{background:none;border:1px solid var(--line);color:var(--text);margin-top:auto}
+.body p:last-of-type{margin-bottom:22px}
+footer{text-align:center;margin-top:112px;padding:80px 0;border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 130%,#1265b888,transparent 70%)}
+footer h2{margin-bottom:12px!important}
+footer p{color:var(--soft)}
+footer a{color:var(--gold)}
+.art{position:relative;aspect-ratio:8/5}
+.art svg,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><a href="#">Nebula Nest</a><a href="#contact">Contact</a></nav>
+    <h1>Nebula Nest</h1>
+    <svg class="swash" viewBox="0 0 420 24" aria-hidden="true"><path d="M4 16C120 -2 250 30 390 10c34-6 24-18 6-6" fill="none" stroke="#fff" stroke-width="1.2"/></svg>
+    <p>Flats and villas to buy or rent across Pune.</p>
+    <a class="cta" href="#find">View properties</a>
+  </div>
+  <svg class="home" viewBox="0 0 720 260" role="img" aria-label="Modern villa lit up at night">
+    <g fill="#061536" stroke="#7cc4ff" stroke-opacity=".45"><path d="M180 62H436V140H180z"/><path d="M134 140H450V212H134z"/><path d="M450 112H608V212H450z"/></g>
+    <g fill="#ffd9a0"><rect x="196" y="78" width="70" height="46"/><rect x="272" y="78" width="70" height="46"/><rect x="348" y="78" width="70" height="46"/><rect x="150" y="150" width="82" height="46"/><rect x="238" y="150" width="82" height="46"/><rect x="470" y="150" width="56" height="46"/><rect x="532" y="150" width="56" height="46"/><rect x="344" y="150" width="70" height="62"/></g>
+    <path stroke="#dcecff" stroke-width="4" d="M168 60H450M122 138H456M444 110H622"/>
+    <path stroke="#7cc4ff" d="M40 212H680"/>
+    <g stroke="#ffd9a0" stroke-width="3" opacity=".25"><path d="M160 224h160M350 224h60M478 224h100M190 236h90M360 236h40M500 236h60M220 248h40"/></g>
+  </svg>
+</header>
+
+<main class="wrap">
+  <h2 id="find">Properties</h2>
+  <div class="grid" id="list"></div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 style="margin-top:0">Talk to us</h2>
+    <p>Email <a href="mailto:you@example.com">you@example.com</a></p>
+    <p>Sample listings shown for demonstration.</p>
+  </div>
+</footer>
+
+<script>
+// Edit your listings here
+const homes = [
+  ["Lakeview Residency","Baner","Flat","Buy","₹95 lakh",2,"1,050"],
+  ["Palm Grove Villa","Koregaon Park","Villa","Buy","₹4.2 crore",4,"3,200"],
+  ["Skyline Heights","Hinjawadi","Flat","Rent","₹28,000 / month",2,"980"],
+  ["Green Court","Kharadi","Flat","Buy","₹1.15 crore",3,"1,400"],
+  ["Hillside House","Bavdhan","Villa","Rent","₹85,000 / month",3,"2,400"],
+  ["Metro Nest","Wakad","Flat","Rent","₹19,000 / month",1,"620"]
+];
+const $ = id => document.getElementById(id);
+// To use a real photo, save it in an "images" folder next to this page, named after the property: images/lakeview-residency.jpg
+// Until then, the illustration below is shown.
+function art(i, type){
+  const sky = ["#123f7c","#4a3566","#0f5a6e","#1d4b8f","#5a3b4e","#20346e"][i % 6];
+  const windows = (x, y, cols, rows) => Array.from({length: cols * rows}, (_, n) =>
+    `<rect x="${x + (n % cols) * 22}" y="${y + Math.floor(n / cols) * 22}" width="13" height="13" fill="${(n + i) % 4 ? "#ffd9a0" : "#27477a"}"/>`).join("");
+  const tower = (x, h, cols) => `<rect x="${x}" y="${170 - h}" width="${cols * 22 + 11}" height="${h}" fill="#08183a"/>` + windows(x + 10, 180 - h, cols, Math.floor((h - 14) / 22));
+  const villa = `<path fill="#08183a" d="M${56 + i * 4} 76h150v40h${40 - i * 3}v54H40v-54h${16 + i * 4}z"/>` + windows(76 + i * 4, 88, 5, 1) + windows(58, 130, 8 + i % 3, 1);
+  const tree = x => `<path stroke="#04102a" stroke-width="4" d="M${x} 170v-30"/><circle cx="${x}" cy="132" r="17" fill="#0c3550"/>`;
+  const scene = type === "Villa" ? villa + tree(22) + tree(296)
+    : tower(30 + i * 3, 96 + i * 8, 3) + tower(132 + i * 3, 148 - i * 7, 3) + tower(234, 80 + (i % 3) * 22, 2) + tree(18);
+  return `<svg viewBox="0 0 320 200" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#030a1f"/><stop offset="1" stop-color="${sky}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g${i})"/><circle cx="${270 - i * 30}" cy="30" r="11" fill="#f3f0e9" opacity=".85"/>${scene}<rect y="170" width="320" height="30" fill="#04102a"/></svg>`;
+}
+function show(){
+  $("list").innerHTML = homes.map(([name,area,type,deal,price,bhk,sqft], i) => `
+    <article class="card"><div class="art">${art(i, type)}<img src="images/${name.toLowerCase().replaceAll(" ", "-")}.jpg" alt="${name}" onerror="this.remove()"></div><div class="body">
+      <h3>${name}</h3><p class="note">${area}, Pune</p>
+      <p class="price">${price}</p>
+      <p>${bhk} BHK ${type.toLowerCase()}, ${sqft} sq ft, for ${deal === "Buy" ? "sale" : "rent"}</p>
+      <a class="btn" href="mailto:you@example.com?subject=${encodeURIComponent("Enquiry: " + name)}">Enquire</a>
+    </div></article>`).join("");
+}
+show();
+</script>
+</body>
+</html>
