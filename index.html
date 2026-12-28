@@ -12,7 +12,7 @@ html{scroll-behavior:smooth}
 body{margin:0;padding:18px clamp(12px,5.5vw,76px) 0;background:linear-gradient(140deg,var(--peach),var(--lavender) 56%,var(--sky));color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.5}
 button,input,select,textarea{font:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a79bcf;outline-offset:3px}
-.hero{position:relative;isolation:isolate;max-width:1480px;height:min(900px,92vh);min-height:660px;margin:auto;overflow:hidden;border-radius:28px;background-image:linear-gradient(180deg,rgba(249,242,250,.2) 24%,rgba(240,229,243,.1) 55%,rgba(74,64,83,.28)),linear-gradient(90deg,rgba(246,235,246,.88),rgba(250,232,224,.54) 48%,rgba(235,231,247,.08) 78%),linear-gradient(135deg,rgba(216,199,244,.3),rgba(255,205,188,.26) 48%,rgba(172,204,244,.3)),url("images/palm-grove-villa.jpg");background-position:center,center,center,center 53%;background-size:cover;box-shadow:0 24px 70px #7a688530}
+.hero{position:relative;isolation:isolate;max-width:1480px;height:min(900px,92vh);min-height:660px;margin:auto;overflow:hidden;border-radius:28px;background-image:linear-gradient(180deg,rgba(249,242,250,.2) 24%,rgba(240,229,243,.1) 55%,rgba(74,64,83,.28)),linear-gradient(90deg,rgba(246,235,246,.88),rgba(250,232,224,.54) 48%,rgba(235,231,247,.08) 78%),linear-gradient(135deg,rgba(216,199,244,.3),rgba(255,205,188,.26) 48%,rgba(172,204,244,.3)),url("images/hero-home.jpeg");background-position:center,center,center,center 62%;background-size:cover;box-shadow:0 24px 70px #7a688530}
 .search-bar{position:absolute;z-index:5;top:14px;left:8%;right:max(9%,70px);display:grid;grid-template-columns:.9fr 1.15fr 1fr 1.2fr 52px;align-items:center;gap:4px;padding:8px;background:linear-gradient(110deg,#fff8f4ed,#f2efffed 55%,#eef5ffed);border:1px solid #ffffffd0;border-radius:999px;box-shadow:0 12px 35px #4d466822}
 .deal-switch{display:flex;gap:3px}
 .deal-choice{flex:1;padding:10px 12px;border:0;border-radius:999px;color:#626981;background:transparent;cursor:pointer;font-size:.84rem;font-weight:600}
@@ -118,10 +118,56 @@ h2,h3{font-weight:700}
 .contact h2{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.05;margin-bottom:14px}
 .contact p{max-width:340px;font-size:1rem}
 .contact-intro a{display:inline-block;padding:10px 18px;border:1px solid var(--purple);border-radius:999px;color:var(--purple);font-weight:600;text-decoration:none}
+.contact-intro .contact-email{margin:12px 0 0;font-size:.86rem}
+.contact-intro .contact-email a{display:inline;padding:0;border:0;border-radius:0;color:var(--purple);font-weight:500;text-decoration:underline}
 .contact form{gap:16px;max-width:none;padding:26px;border-radius:18px;background:#fff;box-shadow:0 18px 45px #46405f26}
 .contact input,.contact textarea{padding:13px 16px;background:#faf9fe}
 .contact button{background:var(--purple);padding:15px;font-size:1rem}
 @media(max-width:680px){.contact{grid-template-columns:1fr;padding:22px 14px;text-align:center}.contact p{margin-inline:auto}.contact form{padding:18px;text-align:left}}
+body[data-page="home"] .properties,body[data-page="home"] .contact,
+body[data-page="affordability"] .hero,body[data-page="affordability"] .properties,body[data-page="affordability"] .contact,
+body[data-page="compare"] .hero,body[data-page="compare"] .properties,body[data-page="compare"] .contact,
+body[data-page="property"] .hero,body[data-page="property"] .properties,body[data-page="property"] .contact,
+body[data-page="contact"] .hero,body[data-page="contact"] .properties,
+body[data-page="listings"] .hero,body[data-page="listings"] .contact{display:none}
+.page-panel{display:none;max-width:1120px;margin:34px auto;padding:32px;border:1px solid #a79bcf80;border-radius:24px;background:linear-gradient(135deg,#fffaf7,#f6f2ff 58%,#f2f7ff);box-shadow:0 24px 60px #46405f26}
+body[data-page="affordability"] #affordability-page,body[data-page="compare"] #compare-page,body[data-page="property"] #property-page{display:block}
+.page-heading{margin-bottom:24px}
+.page-heading h2{margin:0;font-size:clamp(2rem,4vw,3rem)}
+.page-heading p{margin:5px 0 0;color:var(--muted)}
+.page-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.page-button{display:inline-flex;justify-content:center;align-items:center;padding:11px 18px;border:0;border-radius:999px;color:#fff;background:var(--purple);font-weight:600;text-decoration:none;cursor:pointer}
+.page-button.secondary{border:1px solid var(--purple);color:var(--purple);background:transparent}
+.result-search{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;margin:20px 0}
+.result-search input,.result-search select,.calculator-grid input{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:13px;color:var(--ink);background:#fff}
+.result-search button{padding:12px 18px;border:0;border-radius:13px;color:#fff;background:var(--purple);font-weight:600;cursor:pointer}
+.property-owner{margin:18px 0;padding:15px;border-radius:14px;background:#f4f1fb;color:var(--muted)}
+.calculator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.calculator-grid label{display:grid;gap:5px;color:#555a76;font-size:.82rem;font-weight:500}
+.calculator-grid small{color:var(--muted);font-weight:400}
+.calculator-form>button{margin-top:22px}
+.result-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.result-tile{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.result-tile span{display:block;color:var(--muted);font-size:.77rem}
+.result-tile strong{display:block;margin-top:4px;color:var(--purple);font-size:1.4rem}
+.warning-box{padding:16px;border:1px solid #efc8a9;border-radius:14px;background:#fff5e9;color:#75582d}
+.warning-box:empty{display:none}
+.scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.scenario-card{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.scenario-card h3{margin:0 0 8px;font-size:1.35rem}
+.scenario-card p{margin:5px 0;color:var(--muted);font-size:.83rem}
+.scenario-card strong{color:var(--purple)}
+.detail-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.detail-layout img{width:100%;aspect-ratio:1.2;object-fit:cover;border-radius:18px}
+.detail-layout h2{margin:0;font-size:2.4rem}
+.detail-price{color:var(--purple);font-size:1.6rem;font-weight:600}
+.contact-owner-details{padding:16px;border-radius:14px;background:#fff}
+.help-fab{position:fixed;z-index:20;right:24px;bottom:24px;display:grid;width:58px;height:58px;place-items:center;border:0;border-radius:50%;color:#fff;background:var(--purple);box-shadow:0 8px 26px #28234d45;font-size:1.4rem;font-weight:700;text-decoration:none}
+.help-bubble{position:fixed;z-index:19;right:18px;bottom:92px;padding:9px 13px;border:1px solid #d6cfee;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 8px 22px #28234d20;font-size:.76rem;font-weight:600;text-decoration:none}
+.site-nav{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;max-width:1120px;margin:20px auto;color:var(--purple);font-size:.8rem}
+.site-nav a{color:inherit;text-decoration:none}
+body[data-page="home"] .site-nav{display:none}
+@media(max-width:680px){.page-panel{margin:22px auto;padding:22px 16px}.result-search{grid-template-columns:1fr 1fr}.result-search input{grid-column:1/-1}.calculator-grid,.result-summary,.scenario-grid,.detail-layout{grid-template-columns:1fr}.help-fab{right:16px;bottom:16px}.help-bubble{right:10px;bottom:84px}}
 </style>
 </head>
 <body>
@@ -137,7 +183,7 @@ h2,h3{font-weight:700}
 </svg>
 
 <header class="hero" id="home">
-  <a class="chat-link" href="#contact" aria-label="Contact Nebula Nest"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 5c-10 0-18 7-18 16 0 5 2 9 6 12l-2 9 10-5c1 .3 3 .5 4 .5 10 0 18-7 18-16S34 5 24 5Z"/></svg></a>
+  <a class="chat-link" href="?page=contact" aria-label="Contact Nebula Nest"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 5c-10 0-18 7-18 16 0 5 2 9 6 12l-2 9 10-5c1 .3 3 .5 4 .5 10 0 18-7 18-16S34 5 24 5Z"/></svg></a>
 
   <form class="search-bar" id="filter-form" role="search">
     <div class="deal-switch" aria-label="Listing type">
@@ -161,10 +207,10 @@ h2,h3{font-weight:700}
 
   <nav class="quick-rail" aria-label="Quick links">
     <a class="is-current" href="#home" aria-label="Home"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-home"/></svg></a>
-    <a href="#find" aria-label="Search homes"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-search"/></svg></a>
-    <a href="#find" aria-label="Browse all homes"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-grid"/></svg></a>
-    <a href="#find" aria-label="Featured homes"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-heart"/></svg></a>
-    <a href="#contact" aria-label="Contact"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-mark"/></svg></a>
+    <a href="?page=listings" aria-label="Search homes"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-search"/></svg></a>
+    <a href="?page=listings" aria-label="Browse all homes"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-grid"/></svg></a>
+    <a href="?page=listings" aria-label="Featured homes"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-heart"/></svg></a>
+    <a href="?page=contact" aria-label="Contact"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-mark"/></svg></a>
   </nav>
 
   <section class="hero-copy">
@@ -202,18 +248,26 @@ h2,h3{font-weight:700}
 
 <main class="properties" id="find">
   <div class="properties-heading">
-    <div><p class="section-kicker">Find your place</p><h2>Homes around Pune</h2></div>
+    <div><p class="section-kicker">Find your place</p><h2 id="listing-title">Homes around Pune</h2></div>
     <p class="results-count" id="results-count" aria-live="polite"></p>
   </div>
+  <form class="result-search" id="results-search">
+    <input id="results-query" type="search" placeholder="Search by location or property" aria-label="Search by location or property">
+    <select id="results-type" aria-label="Property type"><option value="">All property types</option><option value="Flat">Apartment</option><option value="Villa">Villa</option></select>
+    <select id="results-deal" aria-label="Listing type"><option value="Buy">Buy</option><option value="Rent">Rent</option></select>
+    <button type="submit">Update search</button>
+  </form>
   <div class="grid" id="list"></div>
   <p class="empty-state" id="empty-state" hidden>No homes match these filters. Try adjusting your search.</p>
 </main>
 
 <section class="contact" id="contact">
   <div class="contact-intro">
-    <h2>Let’s find your<br>dream home</h2>
-    <p>Send us a message on WhatsApp and tell us what you’re looking for.</p>
+    <h2 id="contact-heading">Let’s find your<br>dream home</h2>
+    <p id="contact-description">Send us a message on WhatsApp and tell us what you’re looking for.</p>
+    <div class="contact-owner-details" id="owner-contact-details" hidden></div>
     <a href="https://wa.me/919422962588" target="_blank" rel="noopener">Chat on +91 94229 62588</a>
+    <p class="contact-email">Email us at <a href="mailto:you@example.com">you@example.com</a></p>
   </div>
   <form id="whatsapp-form">
     <label>Your name<input id="wa-name" autocomplete="name" required></label>
@@ -222,6 +276,42 @@ h2,h3{font-weight:700}
   </form>
 </section>
 
+<section class="page-panel" id="property-page">
+  <div class="detail-layout" id="property-detail"></div>
+</section>
+
+<section class="page-panel" id="affordability-page">
+  <div class="page-heading"><p class="section-kicker">Plan with confidence</p><h2>Home affordability calculator</h2><p>Estimate a comfortable borrowing amount and compare financing options. Estimates are illustrative, not a loan approval.</p></div>
+  <form class="calculator-form" id="calculator-form">
+    <div class="calculator-grid">
+      <label>Property price (₹)<input id="calc-price" type="number" min="1" step="1" required placeholder="9500000"></label>
+      <label>Down payment you plan to make (₹)<input id="calc-down" type="number" min="0" step="10000" required placeholder="1900000"></label>
+      <label>Available savings (₹)<input id="calc-savings" type="number" min="0" step="10000" required placeholder="2500000"></label>
+      <label>Monthly income (₹)<input id="calc-income" type="number" min="1" step="1" required placeholder="150000"></label>
+      <label>Existing monthly loan commitments (₹)<input id="calc-commitments" type="number" min="0" step="500" required value="0"></label>
+      <label>Interest rate (% per year)<input id="calc-rate" type="number" min="0" max="40" step="0.1" required value="8.5"></label>
+      <label>Loan tenure (years)<input id="calc-years" type="number" min="1" max="40" step="1" required value="20"></label>
+      <label>Comfortable monthly EMI budget (₹)<input id="calc-budget" type="number" min="0" step="500" required placeholder="40000"><small>Enter the most you are comfortable paying monthly.</small></label>
+    </div>
+    <button class="page-button" type="submit">Compare my options</button>
+  </form>
+</section>
+
+<section class="page-panel" id="compare-page">
+  <div class="page-heading"><p class="section-kicker">Your estimate</p><h2>Compare financing scenarios</h2><p>Illustrative estimates based on the information you provided.</p></div>
+  <div class="result-summary" id="safe-summary"></div>
+  <div class="warning-box" id="affordability-warnings" role="status"></div>
+  <h3>Monthly EMI scenarios</h3>
+  <div class="scenario-grid" id="scenario-results"></div>
+  <div class="page-actions"><a class="page-button secondary" href="?page=affordability">Edit my details</a><a class="page-button" href="?page=listings">Browse homes</a></div>
+</section>
+
+<nav class="site-nav" aria-label="Site pages">
+  <a href="?page=home">Home</a><a href="?page=listings">Properties</a><a href="?page=affordability">Affordability</a><a href="?page=contact">Contact</a>
+</nav>
+<a class="help-bubble" href="?page=affordability">Need help with EMI's ?</a>
+<a class="help-fab" href="?page=affordability" aria-label="Open EMI affordability calculator">%</a>
+
 <footer>
   <h2>Find a place to call home.</h2>
   <p>Questions? Email <a href="mailto:you@example.com">you@example.com</a></p>
@@ -229,36 +319,63 @@ h2,h3{font-weight:700}
 </footer>
 
 <script>
-// Country code + number, digits only (no + or spaces)
 const WHATSAPP_NUMBER = "919422962588";
-// Edit your listings here
 const homes = [
-  ["Lakeview Residency","Baner","Flat","Buy","₹95 lakh",9500000,2,"1,050"],
-  ["Palm Grove Villa","Koregaon Park","Villa","Buy","₹4.2 crore",42000000,4,"3,200"],
-  ["Skyline Heights","Hinjawadi","Flat","Rent","₹28,000 / month",28000,2,"980"],
-  ["Green Court","Kharadi","Flat","Buy","₹1.15 crore",11500000,3,"1,400"],
-  ["Hillside House","Bavdhan","Villa","Rent","₹85,000 / month",85000,3,"2,400"],
-  ["Metro Nest","Wakad","Flat","Rent","₹19,000 / month",19000,1,"620"]
+  ["Lakeview Residency","Baner","Flat","Buy","₹95 lakh",9500000,2,"1,050","Aarav Mehta"],
+  ["Palm Grove Villa","Koregaon Park","Villa","Buy","₹4.2 crore",42000000,4,"3,200","Mira Shah"],
+  ["Skyline Heights","Hinjawadi","Flat","Rent","₹28,000 / month",28000,2,"980","Rohan Kulkarni"],
+  ["Green Court","Kharadi","Flat","Buy","₹1.15 crore",11500000,3,"1,400","Anaya Deshmukh"],
+  ["Hillside House","Bavdhan","Villa","Rent","₹85,000 / month",85000,3,"2,400","Ishaan Patil"],
+  ["Metro Nest","Wakad","Flat","Rent","₹19,000 / month",19000,1,"620","Sara Joshi"]
 ];
 const $ = id => document.getElementById(id);
-let activeDeal = "Buy";
+const params = new URLSearchParams(location.search);
+const page = params.get("page") || "home";
+document.body.dataset.page = page;
+let activeDeal = params.get("deal") === "Rent" ? "Rent" : "Buy";
+const money = amount => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Math.round(amount));
+function getSelectedHome(){
+  const id = params.get("id");
+  return id !== null && /^\d+$/.test(id) ? homes[Number(id)] : undefined;
+}
+const prices = {
+  Buy:[["","Any Price"],["0-10000000","Under ₹1 crore"],["10000000-20000000","₹1–2 crore"],["20000000-","₹2 crore+"]],
+  Rent:[["","Any Price"],["0-25000","Up to ₹25,000"],["25000-50000","₹25,000–50,000"],["50000-","₹50,000+"]]
+};
+function setPrices(){
+  $("price-select").innerHTML = prices[activeDeal].map(([value,label]) => `<option value="${value}">${label}</option>`).join("");
+}
 function show(){
-  $("list").innerHTML = homes.map(([name,area,type,deal,price,amount,bhk,sqft]) => `
+  $("list").innerHTML = homes.map((home,index) => {
+    const [name,area,type,deal,price,amount,bhk,sqft,owner] = home;
+    const down = deal === "Buy" ? money(amount * .2) : "Not applicable for rentals";
+    return `
     <article class="property-card" data-area="${area}" data-type="${type}" data-deal="${deal}" data-price="${amount}">
       <div class="property-photo"><img src="images/${name.toLowerCase().replaceAll(" ", "-")}.jpg" alt="${name}" loading="lazy"><span class="property-deal">${deal === "Buy" ? "For sale" : "For rent"}</span></div>
       <div class="property-body">
         <h3>${name}</h3><p class="property-area">${area}, Pune</p>
         <p class="property-price">${price}</p>
         <p class="property-details">${bhk} BHK ${type.toLowerCase()} · ${sqft} sq ft</p>
-        <a class="property-contact" href="mailto:you@example.com?subject=${encodeURIComponent("Enquiry: " + name)}">Enquire</a>
+        <p class="property-details">${deal === "Buy" ? `Indicative 20% down payment: ${down}` : down}</p>
+        <a class="property-contact" href="?page=property&id=${index}">View property & contact ${owner.split(" ")[0]}</a>
       </div>
-    </article>`).join("");
+    </article>`;
+  }).join("");
 }
-function filterListings(scrollToResults = false){
-  const query = $("home-search").value.trim().toLowerCase();
-  const area = $("area-select").value;
-  const type = $("type-select").value;
-  const range = $("price-select").value;
+function navigateToListings(query,area,type,deal,range){
+  const next = new URLSearchParams({page:"listings",q:query,area:area,type:type,deal:deal,range:range});
+  location.href = `?${next.toString()}`;
+}
+function filterListings(){
+  const query = (params.get("q") || "").trim().toLowerCase();
+  const area = params.get("area") || "";
+  const type = params.get("type") || "";
+  const range = params.get("range") || "";
+  if (page !== "listings") return;
+  $("results-query").value = query;
+  $("results-type").value = type;
+  $("results-deal").value = activeDeal;
+  $("listing-title").textContent = area ? `Homes in ${area}, Pune` : "Homes around Pune";
   const [minimum, maximum] = range ? range.split("-").map(v => v ? Number(v) : null) : [null, null];
   let visible = 0;
   document.querySelectorAll(".property-card").forEach(card => {
@@ -273,45 +390,113 @@ function filterListings(scrollToResults = false){
   });
   $("results-count").textContent = `Showing ${visible} ${visible === 1 ? "home" : "homes"}`;
   $("empty-state").hidden = visible > 0;
-  if (scrollToResults) $("find").scrollIntoView({behavior:"smooth"});
 }
-const PRICES = {
-  Buy: [["","Any Price"],["0-10000000","Under ₹1 crore"],["10000000-20000000","₹1–2 crore"],["20000000-","₹2 crore+"]],
-  Rent: [["","Any Price"],["0-25000","Up to ₹25,000"],["25000-50000","₹25,000–50,000"],["50000-","₹50,000+"]]
-};
-function setPrices(){
-  $("price-select").innerHTML = PRICES[activeDeal].map(([value,label]) => `<option value="${value}">${label}</option>`).join("");
-}
-function setDeal(deal){
-  if (deal !== activeDeal) { activeDeal = deal; setPrices(); }
-  document.querySelectorAll(".deal-choice").forEach(button => {
-    const selected = button.dataset.deal === deal;
-    button.classList.toggle("is-active", selected);
-    button.setAttribute("aria-pressed", String(selected));
+document.querySelectorAll(".deal-choice").forEach(button => button.addEventListener("click", () => {
+  if(activeDeal !== button.dataset.deal){activeDeal = button.dataset.deal;setPrices();}
+  document.querySelectorAll(".deal-choice").forEach(choice => {
+    const selected = choice.dataset.deal === activeDeal;
+    choice.classList.toggle("is-active", selected);
+    choice.setAttribute("aria-pressed", String(selected));
   });
-}
-document.querySelectorAll(".deal-choice").forEach(button => button.addEventListener("click", () => { setDeal(button.dataset.deal); filterListings(); }));
-["area-select","type-select","price-select"].forEach(id => $(id).addEventListener("change", () => filterListings()));
-$("home-search").addEventListener("input", () => filterListings());
-$("hero-search-submit").addEventListener("click", () => filterListings(true));
+}));
+$("hero-search-submit").addEventListener("click", () => navigateToListings($("home-search").value.trim(),$("area-select").value,$("type-select").value,activeDeal,$("price-select").value));
+$("filter-form").addEventListener("submit", event => {
+  event.preventDefault();
+  navigateToListings($("home-search").value.trim(),$("area-select").value,$("type-select").value,activeDeal,$("price-select").value);
+});
+$("results-search").addEventListener("submit", event => {
+  event.preventDefault();
+  navigateToListings($("results-query").value.trim(),params.get("area") || "",$("results-type").value,$("results-deal").value,params.get("range") || "");
+});
 document.querySelector("[data-featured-home]").addEventListener("click", event => {
   event.preventDefault();
-  setDeal("Rent");
-  $("area-select").value = "Bavdhan";
-  $("type-select").value = "Villa";
-  $("price-select").value = "";
-  $("home-search").value = "";
-  filterListings(true);
+  const index = homes.findIndex(home => home[0] === "Hillside House");
+  location.href = `?page=property&id=${index}`;
 });
-$("filter-form").addEventListener("submit", event => { event.preventDefault(); filterListings(true); });
 $("whatsapp-form").addEventListener("submit", event => {
   event.preventDefault();
-  const text = `Hi Nebula Nest, I am ${$("wa-name").value.trim()}.\n${$("wa-message").value.trim()}`;
+  const selectedHome = getSelectedHome();
+  const about = selectedHome ? ` I am enquiring about ${selectedHome[0]}.` : "";
+  const text = `Hi Nebula Nest, I am ${$("wa-name").value.trim()}.${about}\n${$("wa-message").value.trim()}`;
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
 });
-setPrices();
 show();
-filterListings();
+setPrices();
+if (page === "listings") filterListings();
+if (page === "property") {
+  const home = getSelectedHome();
+  if (!home) {
+    $("property-detail").innerHTML = `<div><h2>Property not found</h2><p>Choose a home from the listings to see its details.</p><a class="page-button" href="?page=listings">Browse properties</a></div>`;
+  } else {
+    const [name,area,type,deal,price,amount,bhk,sqft,owner] = home;
+    $("property-detail").innerHTML = `<img src="images/${name.toLowerCase().replaceAll(" ","-")}.jpg" alt="${name}"><div><p class="section-kicker">${deal === "Buy" ? "For sale" : "For rent"}</p><h2>${name}</h2><p class="property-area">${area}, Pune</p><p class="detail-price">${price}</p><p>${bhk} BHK ${type.toLowerCase()} · ${sqft} sq ft</p><p>${deal === "Buy" ? `Indicative down payment (20%): ${money(amount*.2)}` : "Rental listing — no down payment"}</p><div class="page-actions"><a class="page-button" href="?page=contact&id=${homes.indexOf(home)}">Contact owner</a><a class="page-button secondary" href="?page=listings">Back to properties</a></div></div>`;
+  }
+}
+if (page === "contact") {
+  const home = getSelectedHome();
+  if (home) {
+    $("contact-heading").textContent = `Contact ${home[8]}`;
+    $("contact-description").textContent = `Ask Nebula Nest to connect you with the owner of ${home[0]}.`;
+    $("owner-contact-details").hidden = false;
+    $("owner-contact-details").innerHTML = `<strong>${home[8]}</strong><br>${home[0]}, ${home[1]}, Pune<br><span>Sample listing owner · Contact through our team at +91 94229 62588</span>`;
+    $("wa-message").value = `Please connect me with the owner of ${home[0]}.`;
+  } else {
+    $("contact-heading").textContent = "Contact Nebula Nest";
+    $("contact-description").textContent = "Questions about a listing or need help finding a home? Talk with our team.";
+  }
+}
+function monthlyEmi(principal,annualRate,years) {
+  const months = years * 12;
+  const monthlyRate = annualRate / 1200;
+  return monthlyRate === 0 ? principal / months : principal * monthlyRate * Math.pow(1 + monthlyRate,months) / (Math.pow(1 + monthlyRate,months) - 1);
+}
+function loanForEmi(emi,annualRate,years) {
+  const months = years * 12;
+  const monthlyRate = annualRate / 1200;
+  return monthlyRate === 0 ? emi * months : emi * (Math.pow(1 + monthlyRate,months) - 1) / (monthlyRate * Math.pow(1 + monthlyRate,months));
+}
+$("calculator-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = {
+    price:Number($("calc-price").value), down:Number($("calc-down").value), savings:Number($("calc-savings").value),
+    income:Number($("calc-income").value), commitments:Number($("calc-commitments").value), rate:Number($("calc-rate").value),
+    years:Number($("calc-years").value), budget:Number($("calc-budget").value)
+  };
+  sessionStorage.setItem("nebula-affordability",JSON.stringify(input));
+  location.href = "?page=compare";
+});
+if (page === "compare") {
+  const saved = sessionStorage.getItem("nebula-affordability");
+  if (!saved) {
+    $("safe-summary").innerHTML = `<p>Enter your details to see personalized estimates.</p>`;
+    $("scenario-results").innerHTML = "";
+  } else {
+    const input = JSON.parse(saved);
+    const prudentPayment = Math.max(0,input.income*.30-input.commitments);
+    const safeEmi = Math.min(input.budget,prudentPayment);
+    const safeLoan = loanForEmi(safeEmi,input.rate,input.years);
+    const recommendedDown = Math.min(input.price,Math.max(input.down,input.price-safeLoan,input.price*.20));
+    const estimatedEmi = monthlyEmi(Math.max(0,input.price-recommendedDown),input.rate,input.years);
+    const remaining = input.savings-recommendedDown;
+    $("safe-summary").innerHTML = `<div class="result-tile"><span>Estimated safe loan amount</span><strong>${money(Math.min(safeLoan,input.price))}</strong></div><div class="result-tile"><span>Recommended down payment</span><strong>${money(recommendedDown)}</strong></div><div class="result-tile"><span>Estimated monthly EMI</span><strong>${money(estimatedEmi)}</strong></div><div class="result-tile"><span>Remaining savings after down payment</span><strong>${money(remaining)}</strong></div>`;
+    const warnings = [];
+    if (prudentPayment <= 0) warnings.push("Your current monthly loan commitments leave little or no estimated room for a new EMI.");
+    if (estimatedEmi > safeEmi + 1) warnings.push("This property may exceed the EMI budget you entered; consider a lower-priced home or a larger down payment.");
+    if (remaining < 0) warnings.push(`Your estimated down payment is ${money(Math.abs(remaining))} more than the savings you entered. Keep taxes, fees, and an emergency reserve in mind.`);
+    if (input.down < input.price*.20) warnings.push("Your planned down payment is below the illustrative 20% minimum used in these estimates.");
+    $("affordability-warnings").textContent = warnings.length ? warnings.join(" ") : "This estimate fits the income-based EMI guideline and savings you entered. Keep extra funds aside for taxes, fees, and emergencies.";
+    const scenarioPayments = [
+      ["Conservative",Math.max(0,Math.min(input.budget,input.income*.25-input.commitments))],
+      ["Balanced",safeEmi],
+      ["Higher budget",Math.max(0,Math.min(input.budget,input.income*.35-input.commitments))]
+    ];
+    $("scenario-results").innerHTML = scenarioPayments.map(([label,emi]) => {
+      const loan = Math.min(input.price,loanForEmi(emi,input.rate,input.years));
+      const down = Math.max(input.price*.20,input.price-loan);
+      return `<article class="scenario-card"><h3>${label}</h3><p>Illustrative loan: <strong>${money(loan)}</strong></p><p>Monthly EMI: <strong>${money(monthlyEmi(loan,input.rate,input.years))}</strong></p><p>Upfront contribution: <strong>${money(down)}</strong></p><p>Funds left from savings: <strong>${money(input.savings-down)}</strong></p></article>`;
+    }).join("");
+  }
+}
 </script>
 </body>
 </html>
