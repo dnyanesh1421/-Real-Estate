@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nebula Nest</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="images/nebula-nest-icon.svg">
+<link rel="stylesheet" href="loading.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#242342;--muted:#6c718b;--purple:#5b528f;--paper:#fff;--line:#e4e0f0;--lavender:#e9e4f8;--peach:#f8e0d4;--sky:#dceafb}
 *{box-sizing:border-box}
@@ -13,43 +15,55 @@ body{margin:0;padding:18px clamp(12px,5.5vw,76px) 0;background:linear-gradient(1
 button,input,select{font:inherit}
 button,a,select{-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a79bcf;outline-offset:3px}
-.hero{position:relative;isolation:isolate;max-width:1480px;height:min(900px,92vh);min-height:660px;margin:auto;overflow:hidden;border-radius:28px;color:var(--ink);background-image:linear-gradient(180deg,rgba(249,242,250,.2) 24%,rgba(240,229,243,.1) 55%,rgba(74,64,83,.28) 100%),linear-gradient(90deg,rgba(246,235,246,.88),rgba(250,232,224,.54) 48%,rgba(235,231,247,.08) 78%),linear-gradient(135deg,rgba(216,199,244,.3),rgba(255,205,188,.26) 48%,rgba(172,204,244,.3)),url("images/palm-grove-villa.jpg");background-position:center,center,center,center 53%;background-size:cover;box-shadow:0 24px 70px #7a688530}
-.search-bar{position:absolute;z-index:5;top:14px;left:8%;right:9%;display:grid;grid-template-columns:.9fr 1.15fr 1fr 1.2fr 52px;align-items:center;gap:4px;padding:8px;color:var(--ink);background:linear-gradient(110deg,#fff8f4ed,#f2efffed 55%,#eef5ffed);border:1px solid #ffffffd0;border-radius:999px;box-shadow:0 12px 35px #4d466822;backdrop-filter:blur(16px)}
+.back-to-top{position:fixed;z-index:20;right:clamp(16px,4vw,42px);bottom:22px;display:grid;width:48px;height:48px;place-items:center;border:1px solid #ffffffc9;border-radius:50%;color:#fff;background:linear-gradient(145deg,#69619d,#514777);box-shadow:0 8px 22px #40375b35;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,visibility .2s ease,transform .2s ease,box-shadow .2s ease}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.back-to-top:hover{box-shadow:0 12px 28px #40375b48}
+.back-to-top svg{width:20px;height:20px}
+.hero{position:relative;isolation:isolate;max-width:1480px;height:min(900px,92vh);min-height:660px;margin:auto;overflow:hidden;border-radius:28px;color:var(--ink);background-image:linear-gradient(180deg,rgba(43,35,48,.1),rgba(43,35,48,.02) 48%,rgba(43,35,48,.32)),linear-gradient(90deg,rgba(250,243,237,.9),rgba(250,243,237,.72) 38%,rgba(250,243,237,.18) 74%,rgba(35,30,43,.12)),url("images/palm-grove-villa.jpg");background-position:center,center,center 53%;background-size:cover;box-shadow:0 24px 70px #7a688530}
+.search-bar{position:absolute;z-index:5;top:18px;left:8%;right:9%;display:grid;grid-template-columns:.9fr 1.15fr 1fr 1.2fr 52px;align-items:center;gap:7px;padding:9px;color:var(--ink);background:linear-gradient(110deg,#fffaf7f5,#f4f1f5f2 55%,#f0f5fbf2);border:1px solid #ffffffdf;border-radius:999px;box-shadow:0 14px 38px #3d33451f;backdrop-filter:blur(18px);transition:box-shadow .25s ease,transform .25s ease}
+.search-bar:focus-within{box-shadow:0 16px 42px #3d33452b}
 .deal-switch{display:flex;align-items:center;gap:3px}
-.deal-choice{flex:1;min-width:0;padding:10px 12px;border:0;border-radius:999px;color:#626981;background:transparent;cursor:pointer;font-size:.84rem;font-weight:600}
-.deal-choice.is-active{color:var(--ink);background:linear-gradient(130deg,#fff2e9,var(--lavender));box-shadow:0 2px 10px #4d466815}
-.filter-field{min-width:0;padding:2px 13px;border-left:1px solid #dedbeb}
+.deal-choice{flex:1;min-width:0;padding:10px 12px;border:0;border-radius:999px;color:#626981;background:transparent;cursor:pointer;font-size:.84rem;font-weight:600;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
+.deal-choice:hover{color:var(--purple);background:#ffffffa8}
+.deal-choice.is-active{color:var(--ink);background:linear-gradient(130deg,#fff7f0,#eeeafb);box-shadow:0 3px 12px #4d46681c}
+.filter-field{min-width:0;padding:4px 14px;border-left:1px solid #dedbeb;transition:background .2s ease}
+.filter-field:hover{background:#ffffff75}
+.filter-field:focus-within{border-radius:10px;outline:2px solid #a79bcf;outline-offset:2px}
 .filter-label{display:block;color:#80869b;font-size:.62rem;line-height:1.1}
 .filter-control{display:flex;align-items:center;gap:7px;margin-top:4px}
 .filter-control svg{flex:none;width:14px;height:14px;color:#707795}
 .filter-control select{width:100%;min-width:0;padding:0;border:0;color:var(--ink);background:transparent;font-size:.77rem;font-weight:600;outline:0;cursor:pointer}
-.search-submit{display:grid;width:44px;height:44px;place-items:center;border:0;border-radius:50%;color:#fff;background:var(--purple);cursor:pointer;transition:transform .2s,background .2s}
-.search-submit:hover{transform:scale(1.05);background:#5d51a0}
+.search-submit{display:grid;width:44px;height:44px;place-items:center;border:0;border-radius:50%;color:#fff;background:linear-gradient(145deg,#68609b,var(--purple));box-shadow:0 5px 14px #40375b30;cursor:pointer;transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.search-submit:hover{transform:translateY(-2px);background:#514777;box-shadow:0 8px 18px #40375b42}
 .search-submit svg{width:19px;height:19px}
-.chat-link{position:absolute;z-index:4;top:10px;right:12px;display:grid;width:46px;height:46px;place-items:center;border:1px solid #ffffffb0;border-radius:50%;color:var(--purple);background:#fff9}
+.chat-link{position:absolute;z-index:4;top:10px;right:12px;display:grid;width:46px;height:46px;place-items:center;border:1px solid #ffffffb0;border-radius:50%;color:var(--purple);background:#fff9;box-shadow:0 5px 16px #40375b15;transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.chat-link:hover{transform:translateY(-2px);background:#fff;box-shadow:0 8px 20px #40375b25}
 .chat-link svg{width:44px;height:44px}
 .quick-rail{position:absolute;z-index:3;top:19%;left:24px;display:flex;flex-direction:column;gap:4px;padding:9px;border:1px solid #ffffff8c;border-radius:999px;background:#f5f5ffcf;color:var(--ink);box-shadow:0 8px 28px #10183525;backdrop-filter:blur(14px)}
 .quick-rail a{display:grid;width:38px;height:38px;place-items:center;border-radius:50%;color:#757c98;text-decoration:none;transition:background .2s,color .2s}
 .quick-rail a:hover,.quick-rail a.is-current{color:#29264d;background:#fff}
 .quick-rail svg{width:17px;height:17px}
-.hero-copy{position:absolute;z-index:2;top:12%;left:clamp(120px,18%,230px);width:min(440px,50%)}
-.eyebrow{margin:0 0 5px;color:#514776;font-size:.7rem;font-weight:600;letter-spacing:.28em}
+.hero-copy{position:absolute;z-index:2;top:13%;left:clamp(120px,18%,230px);width:min(460px,52%)}
+.eyebrow{margin:0 0 9px;color:#514776;font-size:.78rem;font-weight:500;letter-spacing:.11em}
 .eyebrow:after{display:inline-block;width:42px;height:1px;margin:0 0 3px 12px;background:#51477680;content:""}
-.hero-copy h1{max-width:490px;margin:0;color:#332c55;font-size:clamp(3rem,6.2vw,4.8rem);font-weight:600;letter-spacing:-.055em;line-height:1.08;white-space:nowrap}
-.title-highlight{display:inline-block;padding:0 12px 5px;border:1px solid #ffffffc9;border-radius:24px;background:linear-gradient(120deg,#fff0e7,#e9e4f8 55%,#e2efff);box-shadow:0 8px 22px #71678120}
-.hero-copy p:last-child{max-width:340px;margin:17px 0 0;color:#514c70;font-size:.94rem;font-weight:400;line-height:1.55}
+.hero-copy h1{max-width:490px;margin:0;color:#332c55;font-size:clamp(3rem,6.2vw,4.8rem);font-weight:600;letter-spacing:-.055em;line-height:1.08;white-space:nowrap;animation:hero-rise .75s cubic-bezier(.2,.7,.2,1) both}
+.title-highlight{display:inline-block;padding:0 14px 5px;border:1px solid #ffffffd9;border-radius:20px;background:linear-gradient(120deg,#fff8f1e8,#eeeafbdf 55%,#e9f2fbe8);box-shadow:0 10px 28px #51465c20;font-family:"Cormorant Garamond",Georgia,serif;font-size:.98em;font-weight:700;letter-spacing:-.025em;text-transform:none;text-shadow:0 2px 0 #ffffffa8}
+.hero-copy p:last-child{max-width:355px;margin:19px 0 0;color:#514c70;font-size:1rem;font-weight:400;line-height:1.65;animation:hero-rise .75s .14s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hero-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .hero-stats{position:absolute;z-index:2;top:17%;right:26px;display:grid;gap:23px;text-align:right}
-.hero-stat{display:flex;align-items:center;justify-content:flex-end;gap:9px;color:#40365f}
+.hero-stat{display:flex;align-items:center;justify-content:flex-end;gap:9px;color:#fff;text-shadow:0 2px 10px #252033b8}
 .hero-stat strong{font-size:1.7rem;font-weight:500;letter-spacing:-.04em}
-.hero-stat span{display:block;color:#635c7a;font-size:.62rem;letter-spacing:.04em}
+.hero-stat span{display:block;color:#fff;font-size:.62rem;letter-spacing:.04em;text-shadow:0 2px 8px #252033c9}
 .hero-stat svg{width:25px;height:25px}
-.hero-search-card{position:absolute;z-index:3;bottom:28px;left:9%;width:min(390px,43%);padding:22px 24px 18px;border:1px solid #ffffffd1;border-radius:30px;color:var(--ink);background:linear-gradient(135deg,#fff5eff5,#f4f0fff5);box-shadow:0 16px 42px #463c6435;backdrop-filter:blur(16px)}
+.hero-search-card{position:absolute;z-index:3;bottom:32px;left:9%;width:min(390px,43%);padding:23px 25px 19px;border:1px solid #ffffffdf;border-radius:28px;color:var(--ink);background:linear-gradient(135deg,#fff8f2f5,#f3f0fff5);box-shadow:0 18px 46px #463c6430;backdrop-filter:blur(18px);transition:transform .28s ease,box-shadow .28s ease}
 .hero-search-card h2{margin:0 0 13px;font-size:1.35rem;font-weight:600;letter-spacing:-.035em;line-height:1.08}
-.hero-query{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border:1px solid #e4e5f2;border-radius:999px;background:linear-gradient(110deg,#fff,#eff5ff)}
+.hero-query{display:flex;align-items:center;gap:10px;padding:6px 7px 6px 14px;border:1px solid #e4e1ee;border-radius:999px;background:linear-gradient(110deg,#fff,#f1f5fb);transition:border-color .2s ease,box-shadow .2s ease}
+.hero-query:focus-within{border-color:#b6add2;box-shadow:0 0 0 3px #a79bcf24}
 .hero-query svg{flex:none;width:17px;height:17px;color:#8a90a7}
 .hero-query input{width:100%;min-width:0;padding:7px 0;border:0;outline:0;color:var(--ink);background:transparent;font-size:.72rem}
 .hero-query input::placeholder{color:#9298ac}
-.hero-query button{display:grid;flex:none;width:34px;height:34px;place-items:center;border:0;border-radius:50%;color:#fff;background:var(--purple);cursor:pointer}
+.hero-query button{display:grid;flex:none;width:36px;height:36px;place-items:center;border:0;border-radius:50%;color:#fff;background:linear-gradient(145deg,#68609b,var(--purple));box-shadow:0 4px 12px #40375b2b;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.hero-query button:hover{transform:translateX(2px);background:#514777;box-shadow:0 6px 16px #40375b40}
 .hero-query button svg{width:16px;height:16px;color:#fff}
 .curated-row{display:flex;align-items:center;gap:13px;margin-top:15px}
 .thumbnail-stack{display:flex;padding-left:4px}
@@ -57,20 +71,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .curated-count{display:flex;flex-direction:column;line-height:1.15}
 .curated-count strong{font-size:1.14rem;font-weight:600}
 .curated-count span{color:var(--muted);font-size:.63rem}
-.featured-card{position:absolute;z-index:3;right:4%;bottom:42px;width:282px;padding:20px;border:1px solid #ffffffc2;border-radius:28px;color:var(--ink);background:linear-gradient(135deg,#eee8fff0,#e4effff0);box-shadow:0 18px 45px #46405f40;backdrop-filter:blur(18px)}
+.featured-card{position:absolute;z-index:3;right:4%;bottom:42px;width:282px;padding:20px;border:1px solid #ffffffdb;border-radius:27px;color:var(--ink);background:linear-gradient(135deg,#f4effff2,#eaf2fff2);box-shadow:0 18px 45px #46405f35;backdrop-filter:blur(18px);transition:transform .28s ease,box-shadow .28s ease}
 .featured-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .featured-heading h2{margin:0;font-size:1.08rem;font-weight:600}
 .featured-heading p{display:flex;align-items:center;gap:5px;margin:3px 0 0;color:#6d7187;font-size:.68rem}
 .featured-heading p svg{width:13px;height:13px}
-.round-link{display:grid;flex:none;width:34px;height:34px;place-items:center;border-radius:50%;color:var(--purple);background:#fff;text-decoration:none}
+.round-link{display:grid;flex:none;width:36px;height:36px;place-items:center;border-radius:50%;color:var(--purple);background:#fff;text-decoration:none;box-shadow:0 4px 12px #40375b12;transition:transform .22s ease,box-shadow .22s ease,color .22s ease}
+.round-link:hover{transform:translate(2px,-2px);color:#40375b;box-shadow:0 7px 16px #40375b24}
 .round-link svg{width:16px;height:16px}
 .featured-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0 17px}
 .featured-fact{display:flex;flex-direction:column;align-items:center;gap:5px;color:#535a78;text-align:center}
 .featured-fact svg{width:17px;height:17px}
 .featured-fact span{font-size:.6rem;font-weight:500}
-.featured-link{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:11px 14px;border-radius:999px;color:#fff;background:var(--purple);font-size:.72rem;font-weight:500;text-decoration:none;transition:background .2s}
-.featured-link:hover{background:#5d51a0}
+.featured-link{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:12px 16px;border:1px solid #ffffff24;border-radius:999px;color:#fff;background:linear-gradient(135deg,#69619d,#514777);box-shadow:0 6px 16px #40375b24;font-size:.75rem;font-weight:600;text-decoration:none;transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.featured-link:hover{transform:translateY(-2px);background:linear-gradient(135deg,#5c548c,#443b69);box-shadow:0 10px 22px #40375b36}
 .featured-link svg{width:14px;height:14px}
+@media(hover:hover) and (min-width:681px){
+  .hero-search-card:hover{transform:translateY(-4px);box-shadow:0 24px 54px #463c643b}
+  .featured-card:hover{transform:translateY(-4px);box-shadow:0 24px 54px #46405f45}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 .properties{max-width:1120px;margin:0 auto;padding:80px 8px 20px}
 .properties-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .section-kicker{margin:0 0 5px;color:#777c9a;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
@@ -91,10 +113,90 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .property-contact:hover{background:#5d51a0}
 .empty-state{margin:30px 0;color:var(--muted);text-align:center}
 .empty-state[hidden]{display:none}
-footer{max-width:1120px;margin:36px auto 0;padding:38px 8px 48px;border-top:1px solid #6b66852c;background:linear-gradient(90deg,#f8e0d455,#e9e4f855 50%,#dceafb55);text-align:center}
-footer h2{margin:0 0 8px;font-size:1.5rem;font-weight:600}
-footer p{margin:4px 0;color:var(--muted);font-size:.85rem}
-footer a{color:var(--purple)}
+.home-content{max-width:1180px;margin:0 auto}
+.has-reveal [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.has-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.has-reveal [data-reveal]{opacity:1;transform:none;transition:none}}
+.content-section{padding:76px 8px}
+.section-intro{max-width:650px;margin:0 auto 34px;text-align:center}
+.section-intro .section-kicker{margin-bottom:8px}
+.section-intro h2,.about-copy h2{margin:0;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.2rem,4vw,3.25rem);font-weight:700;letter-spacing:-.025em;line-height:1.04}
+.section-intro p{margin:12px auto 0;color:var(--muted);font-size:.92rem;line-height:1.7}
+.about-panel{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:54px;padding:48px;border:1px solid #ffffffc9;border-radius:30px;background:linear-gradient(120deg,#fff9f2d9,#f4f1fbd9 62%,#edf4fbd9);box-shadow:0 18px 48px #52476612}
+.about-copy .section-kicker{margin:0 0 8px}
+.about-copy p:last-child{max-width:620px;margin:18px 0 0;color:var(--muted);font-size:.94rem;line-height:1.8}
+.vision-card{padding:28px;border:1px solid #ffffffd9;border-radius:23px;background:linear-gradient(145deg,#fff,#f7f4fc);box-shadow:0 12px 32px #52476612}
+.vision-card span{display:block;margin-bottom:9px;color:var(--purple);font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+.vision-card p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;font-weight:700;line-height:1.15}
+.reason-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.reason-card{min-height:190px;padding:23px;border:1px solid #ffffffc9;border-radius:21px;background:#fff9;box-shadow:0 12px 32px #5247660d;transition:transform .24s ease,box-shadow .24s ease}
+.reason-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #52476618}
+.reason-icon{display:grid;width:42px;height:42px;margin-bottom:19px;place-items:center;border:1px solid #e8e3f0;border-radius:14px;color:var(--purple);background:linear-gradient(145deg,#fff,#f1eef8)}
+.reason-icon svg,.service-icon svg{width:21px;height:21px}
+.reason-card h3{margin:0 0 7px;font-size:.98rem;font-weight:600}
+.reason-card p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.6}
+.featured-section{padding-top:62px}
+.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.showcase-card{overflow:hidden;border:1px solid #ffffffd9;border-radius:22px;background:#fff;box-shadow:0 13px 34px #52476612;transition:transform .26s ease,box-shadow .26s ease}
+.showcase-card:hover{transform:translateY(-5px);box-shadow:0 21px 44px #52476620}
+.showcase-photo{position:relative;overflow:hidden;aspect-ratio:1.5;background:#e7e4ef}
+.showcase-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.65,.3,1)}
+.showcase-card:hover .showcase-photo img{transform:scale(1.04)}
+.showcase-badge{position:absolute;top:13px;left:13px;padding:6px 10px;border:1px solid #ffffffc9;border-radius:999px;color:var(--ink);background:#fffdf2e8;font-size:.64rem;font-weight:600;backdrop-filter:blur(10px)}
+.showcase-body{padding:19px}
+.showcase-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.showcase-title h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;font-weight:700;line-height:1.05}
+.showcase-price{margin:0;color:var(--purple);font-size:.88rem;font-weight:700;text-align:right}
+.showcase-location{margin:6px 0 15px;color:var(--muted);font-size:.76rem}
+.showcase-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.showcase-meta span{padding:5px 9px;border:1px solid #e8e5ef;border-radius:999px;color:#606780;background:#fcfbfd;font-size:.65rem}
+.showcase-link{display:inline-flex;align-items:center;gap:7px;color:var(--purple);font-size:.76rem;font-weight:600;text-decoration:none}
+.showcase-link:hover{text-decoration:underline;text-underline-offset:4px}
+.section-action{display:flex;justify-content:center;margin-top:26px}
+.section-action .featured-link{width:auto;min-width:190px}
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.service-card{padding:27px;border:1px solid #ffffffc9;border-radius:22px;background:linear-gradient(145deg,#fffaf6e8,#f5f2fbe8);box-shadow:0 12px 32px #52476610}
+.service-card,.testimonial-card{transition:transform .24s ease,box-shadow .24s ease}
+.service-card:hover,.testimonial-card:hover{transform:translateY(-3px);box-shadow:0 18px 38px #52476618}
+.service-icon{display:grid;width:48px;height:48px;margin-bottom:19px;place-items:center;border-radius:16px;color:#fff;background:linear-gradient(145deg,#766da7,#514777);box-shadow:0 8px 18px #40375b25}
+.service-card h3{margin:0 0 8px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.55rem;font-weight:700}
+.service-card p{margin:0 0 16px;color:var(--muted);font-size:.82rem;line-height:1.65}
+.service-card a{color:var(--purple);font-size:.76rem;font-weight:600;text-decoration:none}
+.service-card a:hover{text-decoration:underline;text-underline-offset:4px}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.testimonial-card{padding:24px;border:1px solid #ffffffd4;border-radius:22px;background:#fff9;box-shadow:0 12px 32px #5247660d}
+.quote-mark{color:#8e84b2;font-family:Georgia,serif;font-size:2.8rem;line-height:.8}
+.testimonial-card blockquote{margin:12px 0 20px;color:#484760;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.28rem;font-weight:600;line-height:1.35}
+.testimonial-source{display:flex;flex-direction:column;gap:3px}
+.testimonial-source strong{font-size:.76rem}
+.testimonial-source span{color:var(--muted);font-size:.65rem}
+.faq-list{max-width:850px;margin:auto}
+.faq-item{border-bottom:1px solid #77718d35}
+.faq-item:first-child{border-top:1px solid #77718d35}
+.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 4px;color:var(--ink);font-size:.94rem;font-weight:600;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{flex:none;color:var(--purple);font-size:1.35rem;font-weight:400;content:"+";transition:transform .2s ease}
+.faq-item[open] summary:after{transform:rotate(45deg)}
+.faq-item p{max-width:760px;margin:-5px 0 19px;color:var(--muted);font-size:.85rem;line-height:1.7}
+.site-footer{max-width:1180px;margin:26px auto 0;padding:40px 30px 22px;border:1px solid #ffffffa8;border-radius:28px 28px 0 0;background:linear-gradient(125deg,#fff8f0df,#eeeafbdf 58%,#eaf2f9df);box-shadow:0 -12px 38px #5247660c}
+.footer-grid{display:grid;grid-template-columns:1.25fr .8fr 1fr;gap:38px;padding-bottom:30px}
+.footer-brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
+.footer-brand a{color:var(--ink);text-decoration:none;transition:color .2s ease}
+.footer-brand a:hover{color:var(--purple)}
+.footer-brand p{max-width:300px;margin:8px 0 0;color:var(--muted);font-size:.8rem;line-height:1.65}
+.site-footer h2{margin:3px 0 13px;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.footer-links{display:grid;gap:9px}
+.footer-links a,.footer-contact a{width:max-content;color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s ease,transform .2s ease}
+.footer-links a:hover,.footer-contact a:hover{color:var(--purple)}
+.footer-links a:hover,.footer-contact a:hover{transform:translateX(2px)}
+.footer-contact{display:grid;gap:9px;color:var(--muted);font-size:.8rem}
+.footer-social{display:flex;gap:9px;margin-top:16px}
+.social-icon{display:grid;width:34px;height:34px;place-items:center;border:1px solid #dcd6e9;border-radius:50%;color:var(--purple);background:#ffffffa8;text-decoration:none;transition:transform .2s ease,background .2s ease}
+.social-icon:hover{transform:translateY(-2px);background:#fff}
+.social-icon:focus-visible{outline:3px solid #a79bcf;outline-offset:3px}
+.social-icon svg{width:16px;height:16px}
+.footer-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:17px;border-top:1px solid #6b66852c;color:var(--muted);font-size:.72rem}
+.footer-bottom p{margin:0}
 @media(max-width:900px){
   .search-bar{left:5%;right:5%;grid-template-columns:.85fr 1.1fr 1fr 1.1fr 48px}
   .hero-copy{left:18%;width:55%}
@@ -104,7 +206,7 @@ footer a{color:var(--purple)}
 }
 @media(max-width:680px){
   body{padding:10px 10px 0}
-  .hero{height:850px;min-height:850px;border-radius:22px;background-position:center,center,center,57% center}
+  .hero{height:850px;min-height:850px;border-radius:22px;background-position:center,center,57% center}
   .chat-link{top:13px;right:14px;width:40px;height:40px}
   .chat-link svg{width:37px;height:37px}
   .search-bar{top:68px;left:14px;right:14px;grid-template-columns:1fr 1.4fr 46px;gap:3px;padding:6px}
@@ -128,16 +230,47 @@ footer a{color:var(--purple)}
   .featured-heading p{font-size:.5rem}
   .curated-count span{display:none}
 }
+@media(max-width:950px){
+  .about-panel{gap:30px;padding:38px}
+  .reason-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .content-section{padding:52px 4px}
+  .about-panel{grid-template-columns:1fr;gap:22px;padding:26px 22px;border-radius:24px}
+  .vision-card{padding:22px}
+  .reason-grid,.featured-grid,.services-grid,.testimonial-grid{grid-template-columns:1fr}
+  .reason-card{min-height:0}
+  .featured-section{padding-top:44px}
+  .showcase-photo{aspect-ratio:1.65}
+  .section-intro{margin-bottom:26px}
+  .site-footer{margin-top:18px;padding:30px 22px 18px;border-radius:24px 24px 0 0}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:26px 20px}
+  .footer-brand{grid-column:1/-1}
+}
+@media(max-width:420px){
+  .footer-grid{grid-template-columns:1fr;gap:23px}
+  .footer-brand{grid-column:auto}
+  .footer-bottom{flex-direction:column;gap:6px}
+  .showcase-body{padding:17px}
+}
 </style>
 </head>
 <body>
+<div class="page-loader" id="page-loader" aria-hidden="true" hidden>
+  <div class="page-loader-content">
+    <img class="page-loader-mark" src="images/nebula-nest-icon.svg" alt="">
+    <p class="page-loader-brand">Nebula Nest</p>
+    <p class="page-loader-tagline">Where Dreams Find Their Address.</p>
+  </div>
+</div>
+<script src="loading.js"></script>
 <header class="hero" id="home">
-  <a class="chat-link" href="#contact" aria-label="Contact Nebula Nest">
+  <a class="chat-link" href="contact.html" aria-label="Contact Nebula Nest">
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5c-10 0-18 7-18 16 0 5 2 9 6 12l-2 9 10-5c1 .3 3 .5 4 .5 10 0 18-7 18-16S34 5 24 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
   </a>
 
   <form class="search-bar" id="filter-form" role="search">
-    <div class="deal-switch" aria-label="Listing type">
+    <div class="deal-switch" role="group" aria-label="Listing type">
       <button class="deal-choice is-active" type="button" data-deal="Buy" aria-pressed="true">Buy</button>
       <button class="deal-choice" type="button" data-deal="Rent" aria-pressed="false">Rent</button>
     </div>
@@ -175,14 +308,14 @@ footer a{color:var(--purple)}
 
   <nav class="quick-rail" aria-label="Quick links">
     <a class="is-current" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3V10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
-    <a href="#find" aria-label="Search homes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
-    <a href="#find" aria-label="Browse all homes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/></svg></a>
-    <a href="#find" aria-label="Featured homes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 8.8c0 4.5-8.8 11-8.8 11s-8.8-6.5-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
-    <a href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+    <a href="properties.html" aria-label="Search homes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <a href="properties.html" aria-label="Browse all homes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    <a href="properties.html" aria-label="Featured homes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 8.8c0 4.5-8.8 11-8.8 11s-8.8-6.5-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+    <a href="contact.html" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
   </nav>
 
   <section class="hero-copy" aria-labelledby="hero-title">
-    <p class="eyebrow">MODERN LIVING</p>
+    <p class="eyebrow">Where Dreams Find Their Address.</p>
     <h1 id="hero-title"><span class="title-highlight">Nebula Nest</span></h1>
     <p>Discover handpicked homes that blend modern comfort, thoughtful design, and a sense of belonging.</p>
   </section>
@@ -209,112 +342,231 @@ footer a{color:var(--purple)}
   <article class="featured-card" aria-label="Featured home: Hillside House">
     <div class="featured-heading">
       <div><h2>Hillside House</h2><p><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>Bavdhan, Pune</p></div>
-      <a class="round-link" href="#find" data-featured-home aria-label="See Hillside House"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="round-link" href="properties.html" aria-label="See Hillside House"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="featured-facts">
       <div class="featured-fact"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M3 12h18M7 21v-5h4v5m4 0v-5h3v5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>3 Beds</span></div>
       <div class="featured-fact"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12V5a2 2 0 0 1 4 0v7m-6 0h20v4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-4Zm3 8v2m12-2v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 Baths</span></div>
       <div class="featured-fact"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 9h6v6H9z" stroke="currentColor" stroke-width="1.7"/></svg><span>2,400 sq ft</span></div>
     </div>
-    <a class="featured-link" href="#find" data-featured-home>View Details <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="featured-link" href="properties.html">View Details <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </article>
 </header>
 
-<main class="properties" id="find">
-  <div class="properties-heading">
-    <div><p class="section-kicker">Find your place</p><h2>Homes around Pune</h2></div>
-    <p class="results-count" id="results-count" aria-live="polite"></p>
-  </div>
-  <div class="grid" id="list"></div>
-  <p class="empty-state" id="empty-state" hidden>No homes match these filters. Try adjusting your search.</p>
+<main class="home-content">
+  <section class="content-section" id="about" aria-labelledby="about-title" data-reveal>
+    <div class="about-panel">
+      <div class="about-copy">
+        <p class="section-kicker">About Nebula Nest</p>
+        <h2 id="about-title">Homes chosen for the way you want to live.</h2>
+        <p>Nebula Nest brings thoughtfully selected homes across Pune together in one welcoming place. Our vision is to make finding your next home feel clear, considered and personal—from the first browse to the moment you reach out.</p>
+      </div>
+      <aside class="vision-card">
+        <span>Our vision</span>
+        <p>To help every home seeker find a place that feels unmistakably theirs.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="content-section" id="why-us" aria-labelledby="why-title" data-reveal>
+    <header class="section-intro">
+      <p class="section-kicker">The Nebula Nest difference</p>
+      <h2 id="why-title">A better way to find your place</h2>
+      <p>Thoughtful guidance and clear information, at every step of your home search.</p>
+    </header>
+    <div class="reason-grid">
+      <article class="reason-card">
+        <span class="reason-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Trust at every step</h3><p>We make it easy to explore listings and connect directly with our team for guidance.</p>
+      </article>
+      <article class="reason-card">
+        <span class="reason-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M7 4v6m10-6v6M5 12h14v8H5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3>Clear information</h3><p>Prices, locations and property details are presented in one straightforward view.</p>
+      </article>
+      <article class="reason-card">
+        <span class="reason-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <h3>Quality homes</h3><p>Browse a considered selection of homes, villas and apartments around Pune.</p>
+      </article>
+      <article class="reason-card">
+        <span class="reason-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20.5 8.8c0 4.5-8.5 11-8.5 11s-8.5-6.5-8.5-11A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 8.5 2.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 11.5 11 13l4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>People come first</h3><p>We’re here to listen, answer questions and help you take the next step with confidence.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-section featured-section" id="featured" aria-labelledby="featured-title" data-reveal>
+    <header class="section-intro">
+      <p class="section-kicker">A place to begin</p>
+      <h2 id="featured-title">Featured properties</h2>
+      <p>Explore a few highlights from our Pune collection.</p>
+    </header>
+    <div class="featured-grid">
+      <article class="showcase-card">
+        <div class="showcase-photo"><img src="images/lakeview-residency.jpg" alt="Waterfront home at sunset" loading="lazy"><span class="showcase-badge">For sale</span></div>
+        <div class="showcase-body"><div class="showcase-title"><h3>Lakeview Residency</h3><p class="showcase-price">₹95 lakh</p></div><p class="showcase-location">Baner, Pune</p><div class="showcase-meta"><span>2 BHK</span><span>1,050 sq ft</span><span>Flat</span></div><a class="showcase-link" href="properties.html">Explore property <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="showcase-card">
+        <div class="showcase-photo"><img src="images/palm-grove-villa.jpg" alt="Modern villa surrounded by a garden and lawn" loading="lazy"><span class="showcase-badge">For sale</span></div>
+        <div class="showcase-body"><div class="showcase-title"><h3>Palm Grove Villa</h3><p class="showcase-price">₹4.2 crore</p></div><p class="showcase-location">Koregaon Park, Pune</p><div class="showcase-meta"><span>4 BHK</span><span>3,200 sq ft</span><span>Villa</span></div><a class="showcase-link" href="properties.html">Explore property <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="showcase-card">
+        <div class="showcase-photo"><img src="images/hillside-house.jpg" alt="Modern hillside home illuminated at dusk" loading="lazy"><span class="showcase-badge">For rent</span></div>
+        <div class="showcase-body"><div class="showcase-title"><h3>Hillside House</h3><p class="showcase-price">₹85,000 / month</p></div><p class="showcase-location">Bavdhan, Pune</p><div class="showcase-meta"><span>3 BHK</span><span>2,400 sq ft</span><span>Villa</span></div><a class="showcase-link" href="properties.html">Explore property <span aria-hidden="true">→</span></a></div>
+      </article>
+    </div>
+    <div class="section-action"><a class="featured-link" href="properties.html">View all properties <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </section>
+
+  <section class="content-section" id="services" aria-labelledby="services-title" data-reveal>
+    <header class="section-intro">
+      <p class="section-kicker">How we can help</p>
+      <h2 id="services-title">Our services</h2>
+      <p>Whether you’re moving in, moving on or looking for a rental, start here.</p>
+    </header>
+    <div class="services-grid">
+      <article class="service-card">
+        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <h3>Buying a home</h3><p>Compare locations, property types and prices to discover a home that suits your plans.</p><a href="properties.html">Browse homes →</a>
+      </article>
+      <article class="service-card">
+        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-6 8 6v11M2 20h20M8 20v-6h8v6m-7-9h.01M15 11h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Selling a property</h3><p>Connect with our team to discuss your property and the next steps for reaching home seekers.</p><a href="contact.html">Talk to our team →</a>
+      </article>
+      <article class="service-card">
+        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Finding a rental</h3><p>Explore rental options across Pune and get in touch to ask about a property.</p><a href="properties.html">View rental homes →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-section" id="testimonials" aria-labelledby="testimonials-title" data-reveal>
+    <header class="section-intro">
+      <p class="section-kicker">Illustrative sample reviews</p>
+      <h2 id="testimonials-title">A little home inspiration</h2>
+      <p>The testimonials below are sample content for this website preview.</p>
+    </header>
+    <div class="testimonial-grid">
+      <article class="testimonial-card"><div class="quote-mark" aria-hidden="true">“</div><blockquote>It was easy to compare the homes and understand which details mattered to us.</blockquote><div class="testimonial-source"><strong>Sample home seeker</strong><span>Illustrative sample testimonial</span></div></article>
+      <article class="testimonial-card"><div class="quote-mark" aria-hidden="true">“</div><blockquote>The clear property information made our search around Pune feel much simpler.</blockquote><div class="testimonial-source"><strong>Sample home seeker</strong><span>Illustrative sample testimonial</span></div></article>
+      <article class="testimonial-card"><div class="quote-mark" aria-hidden="true">“</div><blockquote>A welcoming starting point for finding a place that feels right.</blockquote><div class="testimonial-source"><strong>Sample home seeker</strong><span>Illustrative sample testimonial</span></div></article>
+    </div>
+  </section>
+
+  <section class="content-section" id="faq" aria-labelledby="faq-title" data-reveal>
+    <header class="section-intro">
+      <p class="section-kicker">Here to help</p>
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <p>Some quick answers to help you explore Nebula Nest.</p>
+    </header>
+    <div class="faq-list">
+      <details class="faq-item"><summary>How can I explore the available properties?</summary><p>Visit the Properties page to browse listings with their locations, prices, property types and area details.</p></details>
+      <details class="faq-item"><summary>Can I enquire about a specific property?</summary><p>Yes. Use an enquiry link on a property card or visit the Contact page to reach the Nebula Nest team.</p></details>
+      <details class="faq-item"><summary>Do you help with buying, selling and renting?</summary><p>Nebula Nest provides information for buyers and renters. If you would like to discuss selling a property, contact our team.</p></details>
+      <details class="faq-item"><summary>Are the listings and testimonials on this page real?</summary><p>This is a static website preview. Property listings and testimonials are illustrative sample content, not verified offers or customer reviews.</p></details>
+    </div>
+  </section>
 </main>
 
-<footer id="contact">
-  <h2>Find a place to call home.</h2>
-  <p>Questions? Email <a href="mailto:you@example.com">you@example.com</a></p>
-  <p>Sample listings shown for demonstration.</p>
+<footer class="site-footer" id="contact" data-reveal>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home">Nebula Nest</a>
+      <p>Where Dreams Find Their Address. Thoughtfully curated homes across Pune.</p>
+      <div class="footer-social" aria-label="Social media">
+        <a class="social-icon" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor"/></svg></a>
+        <a class="social-icon" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"/></svg></a>
+        <a class="social-icon" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 8.5a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8ZM3.6 10h3.2v10H3.6V10Zm5.2 0h3.1v1.4h.1a3.4 3.4 0 0 1 3-1.7c3.2 0 3.8 2.1 3.8 4.8V20h-3.2v-4.9c0-1.2 0-2.8-1.7-2.8s-1.9 1.3-1.9 2.7V20H8.8V10Z"/></svg></a>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <h2>Explore</h2>
+      <a href="#about">About us</a><a href="#why-us">Why choose us</a><a href="properties.html">Properties</a><a href="#services">Our services</a><a href="#faq">FAQs</a>
+    </nav>
+    <div class="footer-contact">
+      <h2>Get in touch</h2>
+      <span>Baner Road, Pune, Maharashtra 411045</span>
+      <a href="tel:+919876543210">+91 98765 43210</a>
+      <a href="mailto:you@example.com">you@example.com</a>
+      <a class="showcase-link" href="contact.html">Contact our team →</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Nebula Nest. All rights reserved.</p><p>Property information and testimonials are sample content for demonstration.</p></div>
 </footer>
 
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <script>
-// Edit your listings here
-const homes = [
-  ["Lakeview Residency","Baner","Flat","Buy","₹95 lakh",9500000,2,"1,050"],
-  ["Palm Grove Villa","Koregaon Park","Villa","Buy","₹4.2 crore",42000000,4,"3,200"],
-  ["Skyline Heights","Hinjawadi","Flat","Rent","₹28,000 / month",28000,2,"980"],
-  ["Green Court","Kharadi","Flat","Buy","₹1.15 crore",11500000,3,"1,400"],
-  ["Hillside House","Bavdhan","Villa","Rent","₹85,000 / month",85000,3,"2,400"],
-  ["Metro Nest","Wakad","Flat","Rent","₹19,000 / month",19000,1,"620"]
-];
-const $ = id => document.getElementById(id);
-function show(){
-  $("list").innerHTML = homes.map(([name,area,type,deal,price,amount,bhk,sqft]) => `
-    <article class="property-card" data-area="${area}" data-type="${type}" data-deal="${deal}" data-price="${amount}">
-      <div class="property-photo"><img src="images/${name.toLowerCase().replaceAll(" ", "-")}.jpg" alt="${name}" loading="lazy"><span class="property-deal">${deal === "Buy" ? "For sale" : "For rent"}</span></div>
-      <div class="property-body">
-        <h3>${name}</h3><p class="property-area">${area}, Pune</p>
-        <p class="property-price">${price}</p>
-        <p class="property-details">${bhk} BHK ${type.toLowerCase()} · ${sqft} sq ft</p>
-        <a class="property-contact" href="mailto:you@example.com?subject=${encodeURIComponent("Enquiry: " + name)}">Enquire</a>
-    </div></article>`).join("");
-}
-let activeDeal = "Buy";
-function filterListings(scrollToResults = false){
-  const query = $("home-search").value.trim().toLowerCase();
-  const area = $("area-select").value;
-  const type = $("type-select").value;
-  const range = $("price-select").value;
-  const [minimum, maximum] = range ? range.split("-").map(value => value ? Number(value) : null) : [null, null];
-  let visible = 0;
-  document.querySelectorAll(".property-card").forEach(card => {
-    const matches = (!activeDeal || card.dataset.deal === activeDeal)
-      && (!area || card.dataset.area === area)
-      && (!type || card.dataset.type === type)
-      && (!query || card.textContent.toLowerCase().includes(query))
-      && (minimum === null || Number(card.dataset.price) >= minimum)
-      && (maximum === null || Number(card.dataset.price) <= maximum);
-    card.hidden = !matches;
-    if (matches) visible++;
-  });
-  $("results-count").textContent = `Showing ${visible} ${visible === 1 ? "home" : "homes"}`;
-  $("empty-state").hidden = visible > 0;
-  if (scrollToResults) $("find").scrollIntoView({behavior:"smooth"});
-}
-document.querySelectorAll(".deal-choice").forEach(button => {
+let selectedDeal = "Buy";
+const dealButtons = document.querySelectorAll("#filter-form .deal-choice");
+
+dealButtons.forEach(button => {
   button.addEventListener("click", () => {
-    activeDeal = button.dataset.deal;
-    document.querySelectorAll(".deal-choice").forEach(choice => {
+    selectedDeal = button.dataset.deal;
+    dealButtons.forEach(choice => {
       const selected = choice === button;
       choice.classList.toggle("is-active", selected);
       choice.setAttribute("aria-pressed", String(selected));
     });
-    filterListings();
   });
 });
-["area-select","type-select","price-select"].forEach(id => $(id).addEventListener("change", () => filterListings()));
-$("home-search").addEventListener("input", () => filterListings());
-$("hero-search-submit").addEventListener("click", () => filterListings(true));
-document.querySelectorAll("[data-featured-home]").forEach(link => {
-  link.addEventListener("click", event => {
-    event.preventDefault();
-    activeDeal = "Rent";
-    document.querySelectorAll(".deal-choice").forEach(button => {
-      const selected = button.dataset.deal === activeDeal;
-      button.classList.toggle("is-active", selected);
-      button.setAttribute("aria-pressed", String(selected));
-    });
-    $("area-select").value = "Bavdhan";
-    $("type-select").value = "Villa";
-    $("price-select").value = "";
-    $("home-search").value = "";
-    filterListings(true);
+
+function goToProperties() {
+  const params = new URLSearchParams({
+    deal: selectedDeal,
+    area: document.getElementById("area-select").value,
+    type: document.getElementById("type-select").value,
+    price: document.getElementById("price-select").value,
+    q: document.getElementById("home-search").value.trim()
   });
-});
-$("filter-form").addEventListener("submit", event => {
+  window.location.href = `properties.html?${params.toString()}`;
+}
+
+document.getElementById("filter-form").addEventListener("submit", event => {
   event.preventDefault();
-  filterListings(true);
+  goToProperties();
 });
-show();
-filterListings();
+document.getElementById("hero-search-submit").addEventListener("click", () => {
+  goToProperties();
+});
+document.getElementById("home-search").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    goToProperties();
+  }
+});
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("has-reveal");
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        sectionObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12,rootMargin:"0px 0px -32px 0px"});
+  document.querySelectorAll("[data-reveal]").forEach(section => sectionObserver.observe(section));
+}
+const backToTopButton = document.getElementById("back-to-top");
+let scrollUpdateScheduled = false;
+function scheduleBackToTopUpdate() {
+  if (scrollUpdateScheduled) return;
+  scrollUpdateScheduled = true;
+  requestAnimationFrame(() => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const threshold = Math.min(450, Math.max(80, maxScroll - 24));
+    backToTopButton.classList.toggle("is-visible", window.scrollY > threshold);
+    scrollUpdateScheduled = false;
+  });
+}
+window.addEventListener("scroll", scheduleBackToTopUpdate, {passive:true});
+window.addEventListener("resize", scheduleBackToTopUpdate);
+scheduleBackToTopUpdate();
+backToTopButton.addEventListener("click", () => {
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  window.scrollTo({top:0,behavior});
+});
 </script>
 </body>
 </html>

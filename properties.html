@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Properties - Nebula Nest</title>
+  <link rel="icon" type="image/svg+xml" href="images/nebula-nest-icon.svg">
+  <link rel="stylesheet" href="loading.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#242342;--muted:#6c718b;--purple:#5b528f;--paper:#fff;--line:#e4e0f0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;padding:18px clamp(12px,5vw,76px);background:linear-gradient(140deg,#f8e0d4,#e9e4f8 56%,#dceafb);color:var(--ink);font-family:Outfit,sans-serif}
+    .page-nav{max-width:1180px;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid #fff;border-radius:999px;background:#fff9;box-shadow:0 8px 26px #52476610;backdrop-filter:blur(12px)}
+    .brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.75rem;font-weight:700;letter-spacing:-.03em;text-decoration:none;color:var(--ink);transition:color .2s ease}
+    .brand:hover{color:var(--purple)}
+    .brand:focus-visible,.footer-links a:focus-visible,.footer-contact a:focus-visible,.footer-brand a:focus-visible{outline:3px solid #a79bcf;outline-offset:3px}
+    .nav-links{display:flex;gap:8px}
+    .nav-links a{padding:8px 13px;border-radius:999px;color:var(--ink);font-size:.82rem;font-weight:600;text-decoration:none;transition:color .2s ease,background .2s ease,transform .2s ease}
+    .nav-links a.active,.nav-links a:hover{color:#fff;background:var(--purple);transform:translateY(-1px)}
+    main{max-width:1180px;margin:auto}
+    .page-heading{padding:44px 4px 28px}
+    .page-heading p{margin:0 0 5px;color:#777c9a;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+    .page-heading h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.6rem,7vw,4.5rem);line-height:1}
+    .property-filters{margin:0 0 20px;padding:18px;border:1px solid #ffffffd9;border-radius:22px;background:#fff9;box-shadow:0 12px 30px #52476610;backdrop-filter:blur(14px)}
+    .filter-primary{display:grid;grid-template-columns:auto minmax(160px,1fr) auto;align-items:center;gap:12px}
+    .deal-switch{display:flex;gap:3px;padding:4px;border:1px solid #e9e5f0;border-radius:999px;background:#f7f5fa}
+    .deal-choice{padding:9px 15px;border:0;border-radius:999px;color:#626981;background:transparent;font-size:.78rem;font-weight:600;cursor:pointer;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
+    .deal-choice:hover{color:var(--purple);background:#fff}
+    .deal-choice.is-active{color:#fff;background:var(--purple);box-shadow:0 4px 12px #40375b25}
+    .listing-query{width:100%;min-width:0;padding:12px 15px;border:1px solid #e2deeb;border-radius:999px;background:#fff;color:var(--ink);font:400 .82rem Outfit,sans-serif;transition:border-color .2s ease,box-shadow .2s ease}
+    .listing-query:focus,.filter-select:focus{border-color:#8f85b7;box-shadow:0 0 0 4px #a79bcf24;outline:0}
+    .filter-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;gap:11px;margin-top:13px}
+    .filter-selects label{display:grid;gap:5px;color:var(--muted);font-size:.66rem;font-weight:600}
+    .filter-select{width:100%;min-width:0;padding:10px 12px;border:1px solid #e2deeb;border-radius:12px;color:var(--ink);background:#fff;font:500 .76rem Outfit,sans-serif;transition:border-color .2s ease,box-shadow .2s ease}
+    .filter-submit,.filter-reset{min-height:40px;padding:9px 15px;border:1px solid transparent;border-radius:999px;font:600 .75rem Outfit,sans-serif;cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+    .filter-submit{color:#fff;background:linear-gradient(135deg,#69619d,#514777);box-shadow:0 5px 14px #40375b20}
+    .filter-submit:hover{transform:translateY(-1px);background:#443b69;box-shadow:0 8px 18px #40375b30}
+    .filter-reset{color:var(--purple);border-color:#ded8eb;background:#fff}
+    .filter-reset:hover{transform:translateY(-1px);background:#f6f3fb}
+    .results-count{margin:0 0 12px;color:var(--muted);font-size:.78rem}
+    .empty-state{display:flex;align-items:center;flex-direction:column;margin:26px 0;padding:34px 22px;border:1px solid #ffffffd9;border-radius:22px;background:linear-gradient(140deg,#fffaf5e8,#f1eff9e8);box-shadow:0 12px 30px #52476610;color:var(--muted);text-align:center}
+    .empty-state[hidden],.property-card[hidden]{display:none}
+    .empty-state-icon{display:grid;width:48px;height:48px;margin-bottom:13px;place-items:center;border:1px solid #e5e0ef;border-radius:16px;color:var(--purple);background:#fff}
+    .empty-state-icon svg{width:22px;height:22px}
+    .empty-state h2{margin:0;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.65rem}
+    .empty-state p{max-width:390px;margin:5px 0 16px;font-size:.82rem;line-height:1.6}
+    .back-to-top{position:fixed;z-index:20;right:clamp(16px,4vw,42px);bottom:22px;display:grid;width:48px;height:48px;place-items:center;border:1px solid #ffffffc9;border-radius:50%;color:#fff;background:linear-gradient(145deg,#69619d,#514777);box-shadow:0 8px 22px #40375b35;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,visibility .2s ease,transform .2s ease,box-shadow .2s ease}
+    .back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+    .back-to-top:hover{box-shadow:0 12px 28px #40375b48}
+    .back-to-top svg{width:20px;height:20px}
+    .property-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:26px}
+    .property-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #ffffffd9;border-radius:24px;background:linear-gradient(155deg,#fff,#fffdfc);box-shadow:0 12px 34px #52476612;animation:card-enter .65s cubic-bezier(.2,.7,.2,1) both;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+    .property-card:nth-child(2){animation-delay:.08s}
+    .property-card:nth-child(3){animation-delay:.16s}
+    .property-card:nth-child(4){animation-delay:.24s}
+    .property-card:nth-child(5){animation-delay:.32s}
+    .property-card:nth-child(6){animation-delay:.4s}
+    @keyframes card-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    .property-photo{height:260px;position:relative;overflow:hidden;background:#e8e4ed}
+    .property-photo:after{position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,#17152626);content:"";pointer-events:none}
+    .gallery-trigger{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+    .gallery-trigger img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.65,.3,1)}
+    .deal{position:absolute;z-index:1;top:16px;left:16px;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #ffffffce;border-radius:999px;color:#36334d;background:#fffdf2e8;box-shadow:0 5px 16px #211a3024;font-size:.68rem;font-weight:600;letter-spacing:.025em;backdrop-filter:blur(12px);pointer-events:none}
+    .deal:before{width:6px;height:6px;border-radius:50%;background:#a58b57;content:""}
+    .deal-rent:before{background:#77709d}
+    .property-body{display:flex;flex:1;flex-direction:column;padding:23px 23px 21px}
+    .property-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+    .property-title-row h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.65rem;font-weight:700;letter-spacing:-.025em;line-height:1.05}
+    .price{margin:0;color:var(--purple);font-size:1.05rem;font-weight:700;letter-spacing:-.025em;text-align:right}
+    .location{margin:7px 0 19px;color:var(--muted);font-size:.82rem}
+    .details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 20px}
+    .detail{display:flex;min-height:68px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 5px;border:1px solid #e8e5ef;border-radius:14px;background:linear-gradient(145deg,#fff,#f8f7fb);text-align:center;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+    .detail strong{display:block;font-size:.8rem;font-weight:600;line-height:1.2}
+    .detail span{color:var(--muted);font-size:.64rem;line-height:1.2}
+    .enquire{display:flex;align-items:center;justify-content:center;width:100%;margin-top:auto;padding:12px 16px;border:1px solid #ffffff25;border-radius:999px;color:#fff;background:linear-gradient(135deg,#69619d,#514777);box-shadow:0 6px 16px #40375b20;font-size:.78rem;font-weight:600;letter-spacing:.01em;text-align:center;text-decoration:none;transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+    .enquire:hover{transform:translateY(-2px);background:linear-gradient(135deg,#5c548c,#443b69);box-shadow:0 10px 22px #40375b36}
+    .enquire:focus-visible,.nav-links a:focus-visible{outline:3px solid #a79bcf;outline-offset:3px}
+    .gallery-trigger:focus-visible,.gallery-dialog button:focus-visible,.deal-choice:focus-visible,.filter-submit:focus-visible,.filter-reset:focus-visible,.back-to-top:focus-visible{outline:3px solid #a79bcf;outline-offset:3px}
+    .gallery-dialog{width:min(920px,calc(100vw - 24px));max-width:920px;margin:auto;padding:0;overflow:visible;border:1px solid #ffffffdb;border-radius:24px;color:var(--ink);background:linear-gradient(145deg,#fffaf5,#f2eff9);box-shadow:0 28px 90px #17152666}
+    .gallery-dialog::backdrop{background:#1d1a2dc2;backdrop-filter:blur(5px)}
+    .gallery-frame{padding:18px}
+    .gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .gallery-count{margin:0;color:var(--muted);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .gallery-close{display:grid;width:40px;height:40px;place-items:center;border:1px solid #e1dceb;border-radius:50%;color:var(--purple);background:#fff;cursor:pointer}
+    .gallery-close svg{width:18px;height:18px}
+    .gallery-stage{position:relative;overflow:hidden;border-radius:17px;background:#28263d}
+    .gallery-stage figure{margin:0}
+    .gallery-stage img{display:block;width:100%;height:min(66vh,620px);object-fit:contain}
+    .gallery-caption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 18px;color:#fff;background:linear-gradient(110deg,#3d385b,#514777)}
+    .gallery-caption h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.45rem;font-weight:700}
+    .gallery-caption p{margin:0;color:#eeebf8;font-size:.78rem;text-align:right}
+    .gallery-step{position:absolute;z-index:1;top:calc(50% - 24px);display:grid;width:46px;height:46px;place-items:center;border:1px solid #ffffffb8;border-radius:50%;color:var(--ink);background:#fffE;box-shadow:0 5px 16px #17152630;cursor:pointer;transition:transform .2s ease,background .2s ease}
+    .gallery-step:hover{transform:scale(1.06);background:#fff}
+    .gallery-step svg{width:20px;height:20px}
+    .gallery-previous{left:14px}
+    .gallery-next{right:14px}
+    @media(hover:hover){
+      .property-card:hover{transform:translateY(-5px);border-color:#dcd5ed;box-shadow:0 22px 48px #52476620}
+      .property-card:hover .gallery-trigger img{transform:scale(1.045)}
+      .property-card:hover .detail{border-color:#dcd6eb;background:#fcfbff}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+    .has-reveal [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+    .has-reveal [data-reveal].is-visible{opacity:1;transform:translateY(0)}
+    .site-footer{max-width:1180px;margin:36px auto 0;padding:40px 30px 22px;border:1px solid #ffffffa8;border-radius:28px 28px 0 0;background:linear-gradient(125deg,#fff8f0df,#eeeafbdf 58%,#eaf2f9df);box-shadow:0 -12px 38px #5247660c}
+    .footer-grid{display:grid;grid-template-columns:1.25fr .8fr 1fr;gap:38px;padding-bottom:30px}
+    .footer-brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.8rem;font-weight:700;letter-spacing:-.02em}
+    .footer-brand a{color:var(--ink);text-decoration:none;transition:color .2s ease}
+    .footer-brand a:hover{color:var(--purple)}
+    .footer-brand p{max-width:300px;margin:8px 0 0;color:var(--muted);font-family:Outfit,sans-serif;font-size:.8rem;font-weight:400;line-height:1.65;letter-spacing:0}
+    .site-footer h2{margin:3px 0 13px;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .footer-links{display:grid;gap:9px}
+    .footer-links a,.footer-contact a{width:max-content;color:var(--muted);font-size:.8rem;text-decoration:none;transition:color .2s ease,transform .2s ease}
+    .footer-links a:hover,.footer-contact a:hover{color:var(--purple);transform:translateX(2px)}
+    .footer-contact{display:grid;gap:9px;color:var(--muted);font-size:.8rem}
+    .footer-social{display:flex;gap:9px;margin-top:16px}
+    .social-icon{display:grid;width:34px;height:34px;place-items:center;border:1px solid #dcd6e9;border-radius:50%;color:var(--purple);background:#ffffffa8;text-decoration:none;transition:transform .2s ease,background .2s ease}
+    .social-icon:hover{transform:translateY(-2px);background:#fff}
+    .social-icon:focus-visible{outline:3px solid #a79bcf;outline-offset:3px}
+    .social-icon svg{width:16px;height:16px}
+    .footer-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:17px;border-top:1px solid #6b66852c;color:var(--muted);font-size:.72rem}
+    .footer-bottom p{margin:0}
+    @media(prefers-reduced-motion:reduce){.has-reveal [data-reveal]{opacity:1;transform:none;transition:none}}
+    @media(max-width:800px){body{padding:10px}.property-grid{grid-template-columns:1fr}.property-photo{height:220px}.details{grid-template-columns:repeat(2,1fr)}.nav-links a{font-size:.72rem;padding:8px}.brand{font-size:1.45rem}.filter-primary{grid-template-columns:1fr auto}.deal-switch{grid-column:1/-1;justify-self:start}.filter-selects{grid-template-columns:repeat(2,minmax(0,1fr))}.site-footer{margin-top:24px;padding:30px 22px 18px}.footer-grid{grid-template-columns:1fr 1fr;gap:26px 20px}.footer-brand{grid-column:1/-1}}
+    @media(max-width:460px){.page-nav{padding:10px 12px}.nav-links{gap:2px}.nav-links a{padding:8px 7px;font-size:.67rem}.filter-primary{grid-template-columns:minmax(0,1fr) auto;gap:8px}.deal-switch{grid-column:1/-1}.deal-choice{padding:8px 12px}.filter-submit{padding:9px 12px}.filter-selects{grid-template-columns:1fr 1fr;gap:9px}.filter-reset{grid-column:1/-1}.footer-grid{grid-template-columns:1fr;gap:23px}.footer-brand{grid-column:auto}.footer-bottom{flex-direction:column;gap:6px}}
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true" hidden>
+    <div class="page-loader-content">
+      <img class="page-loader-mark" src="images/nebula-nest-icon.svg" alt="">
+      <p class="page-loader-brand">Nebula Nest</p>
+      <p class="page-loader-tagline">Where Dreams Find Their Address.</p>
+    </div>
+  </div>
+  <script src="loading.js"></script>
+  <nav class="page-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">Nebula Nest</a>
+    <div class="nav-links"><a href="index.html">Home</a><a class="active" href="properties.html">Properties</a><a href="contact.html">Contact</a></div>
+  </nav>
+  <main>
+    <header class="page-heading" data-reveal><p>Explore our collection</p><h1>Properties in Pune</h1></header>
+    <form class="property-filters" id="property-filters" role="search" data-reveal>
+      <div class="filter-primary">
+        <div class="deal-switch" role="group" aria-label="Filter by listing type">
+          <button class="deal-choice is-active" type="button" data-deal="All" aria-pressed="true">All</button>
+          <button class="deal-choice" type="button" data-deal="Buy" aria-pressed="false">Buy</button>
+          <button class="deal-choice" type="button" data-deal="Rent" aria-pressed="false">Rent</button>
+        </div>
+        <input class="listing-query" id="listing-query" type="search" placeholder="Search by property or location" aria-label="Search by property or location">
+        <button class="filter-submit" type="submit">Search</button>
+      </div>
+      <div class="filter-selects">
+        <label>Location<select class="filter-select" id="listing-area" aria-label="Filter by location"><option value="">All Pune</option><option>Baner</option><option>Bavdhan</option><option>Hinjawadi</option><option>Kharadi</option><option>Koregaon Park</option><option>Wakad</option></select></label>
+        <label>Property type<select class="filter-select" id="listing-type" aria-label="Filter by property type"><option value="">All types</option><option value="Flat">Apartment</option><option value="Villa">Villa</option></select></label>
+        <label>Price range<select class="filter-select" id="listing-price" aria-label="Filter by price"><option value="">Any price</option><option value="0-50000">Up to ₹50,000</option><option value="0-10000000">Under ₹1 crore</option><option value="10000000-20000000">₹1–2 crore</option><option value="20000000-">₹2 crore+</option></select></label>
+        <button class="filter-reset" id="clear-filters" type="button">Clear filters</button>
+      </div>
+    </form>
+    <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
+    <section class="property-grid" data-reveal aria-label="Property listings">
+      <article class="property-card" data-deal="Buy" data-area="Baner" data-type="Flat" data-price="9500000">
+        <div class="property-photo"><button class="gallery-trigger" type="button" aria-label="Open image gallery: Lakeview Residency"><img src="images/lakeview-residency.jpg" alt="Waterfront home at sunset"></button><span class="deal deal-sale">For sale</span></div>
+        <div class="property-body"><div class="property-title-row"><h2>Lakeview Residency</h2><p class="price">₹95 lakh</p></div><p class="location">Baner, Pune</p><div class="details"><div class="detail"><strong>2 BHK</strong><span>Bedrooms</span></div><div class="detail"><strong>1,050 sq ft</strong><span>Built area</span></div><div class="detail"><strong>1,350 sq ft</strong><span>Plot area</span></div><div class="detail"><strong>Flat</strong><span>Type</span></div></div><a class="enquire" href="contact.html">Enquire about this property</a></div>
+      </article>
+      <article class="property-card" data-deal="Buy" data-area="Koregaon Park" data-type="Villa" data-price="42000000">
+        <div class="property-photo"><button class="gallery-trigger" type="button" aria-label="Open image gallery: Palm Grove Villa"><img src="images/palm-grove-villa.jpg" alt="Modern villa surrounded by a garden and lawn"></button><span class="deal deal-sale">For sale</span></div>
+        <div class="property-body"><div class="property-title-row"><h2>Palm Grove Villa</h2><p class="price">₹4.2 crore</p></div><p class="location">Koregaon Park, Pune</p><div class="details"><div class="detail"><strong>4 BHK</strong><span>Bedrooms</span></div><div class="detail"><strong>3,200 sq ft</strong><span>Built area</span></div><div class="detail"><strong>4,500 sq ft</strong><span>Plot area</span></div><div class="detail"><strong>Villa</strong><span>Type</span></div></div><a class="enquire" href="contact.html">Enquire about this property</a></div>
+      </article>
+      <article class="property-card" data-deal="Buy" data-area="Kharadi" data-type="Flat" data-price="11500000">
+        <div class="property-photo"><button class="gallery-trigger" type="button" aria-label="Open image gallery: Green Court"><img src="images/green-court.jpg" alt="Contemporary home with a swimming pool and landscaped grounds"></button><span class="deal deal-sale">For sale</span></div>
+        <div class="property-body"><div class="property-title-row"><h2>Green Court</h2><p class="price">₹1.15 crore</p></div><p class="location">Kharadi, Pune</p><div class="details"><div class="detail"><strong>3 BHK</strong><span>Bedrooms</span></div><div class="detail"><strong>1,400 sq ft</strong><span>Built area</span></div><div class="detail"><strong>1,750 sq ft</strong><span>Plot area</span></div><div class="detail"><strong>Flat</strong><span>Type</span></div></div><a class="enquire" href="contact.html">Enquire about this property</a></div>
+      </article>
+      <article class="property-card" data-deal="Rent" data-area="Bavdhan" data-type="Villa" data-price="85000">
+        <div class="property-photo"><button class="gallery-trigger" type="button" aria-label="Open image gallery: Hillside House"><img src="images/hillside-house.jpg" alt="Modern home on a hillside illuminated at dusk"></button><span class="deal deal-rent">For rent</span></div>
+        <div class="property-body"><div class="property-title-row"><h2>Hillside House</h2><p class="price">₹85,000 / month</p></div><p class="location">Bavdhan, Pune</p><div class="details"><div class="detail"><strong>3 BHK</strong><span>Bedrooms</span></div><div class="detail"><strong>2,400 sq ft</strong><span>Built area</span></div><div class="detail"><strong>3,100 sq ft</strong><span>Plot area</span></div><div class="detail"><strong>Villa</strong><span>Type</span></div></div><a class="enquire" href="contact.html">Enquire about this property</a></div>
+      </article>
+      <article class="property-card" data-deal="Rent" data-area="Hinjawadi" data-type="Flat" data-price="28000">
+        <div class="property-photo"><button class="gallery-trigger" type="button" aria-label="Open image gallery: Skyline Heights"><img src="images/skyline-heights.jpg" alt="High-rise apartment complex at sunset"></button><span class="deal deal-rent">For rent</span></div>
+        <div class="property-body"><div class="property-title-row"><h2>Skyline Heights</h2><p class="price">₹28,000 / month</p></div><p class="location">Hinjawadi, Pune</p><div class="details"><div class="detail"><strong>2 BHK</strong><span>Bedrooms</span></div><div class="detail"><strong>980 sq ft</strong><span>Built area</span></div><div class="detail"><strong>Not listed</strong><span>Plot area</span></div><div class="detail"><strong>Flat</strong><span>Type</span></div></div><a class="enquire" href="contact.html">Enquire about this property</a></div>
+      </article>
+      <article class="property-card" data-deal="Rent" data-area="Wakad" data-type="Flat" data-price="19000">
+        <div class="property-photo"><button class="gallery-trigger" type="button" aria-label="Open image gallery: Metro Nest"><img src="images/metro-nest.jpg" alt="Residential apartment buildings at dusk"></button><span class="deal deal-rent">For rent</span></div>
+        <div class="property-body"><div class="property-title-row"><h2>Metro Nest</h2><p class="price">₹19,000 / month</p></div><p class="location">Wakad, Pune</p><div class="details"><div class="detail"><strong>1 BHK</strong><span>Bedrooms</span></div><div class="detail"><strong>620 sq ft</strong><span>Built area</span></div><div class="detail"><strong>Not listed</strong><span>Plot area</span></div><div class="detail"><strong>Flat</strong><span>Type</span></div></div><a class="enquire" href="contact.html">Enquire about this property</a></div>
+      </article>
+    </section>
+    <section class="empty-state" id="empty-state" aria-labelledby="empty-state-title" aria-live="polite" hidden>
+      <span class="empty-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5M8 10.8h5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <h2 id="empty-state-title">No homes found this time</h2>
+      <p>Try another area, price range or search term to discover more of our Pune collection.</p>
+      <button class="filter-reset" id="empty-clear" type="button">Clear filters</button>
+    </section>
+  </main>
+  <dialog class="gallery-dialog" id="property-gallery" aria-labelledby="gallery-title">
+    <div class="gallery-frame">
+      <div class="gallery-toolbar">
+        <p class="gallery-count" id="gallery-count" aria-live="polite"></p>
+        <button class="gallery-close" type="button" aria-label="Close image gallery"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="gallery-stage">
+        <button class="gallery-step gallery-previous" type="button" aria-label="Previous property image"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <figure><img id="gallery-image" alt=""><figcaption class="gallery-caption"><h2 id="gallery-title" aria-live="polite"></h2><p id="gallery-location"></p></figcaption></figure>
+        <button class="gallery-step gallery-next" type="button" aria-label="Next property image"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <footer class="site-footer" data-reveal>
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html">Nebula Nest</a><p>Thoughtfully curated homes across Pune.</p><div class="footer-social" aria-label="Social media"><a class="social-icon" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor"/></svg></a><a class="social-icon" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"/></svg></a><a class="social-icon" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 8.5a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8ZM3.6 10h3.2v10H3.6V10Zm5.2 0h3.1v1.4h.1a3.4 3.4 0 0 1 3-1.7c3.2 0 3.8 2.1 3.8 4.8V20h-3.2v-4.9c0-1.2 0-2.8-1.7-2.8s-1.9 1.3-1.9 2.7V20H8.8V10Z"/></svg></a></div></div>
+      <nav class="footer-links" aria-label="Footer navigation"><h2>Explore</h2><a href="index.html#about">About us</a><a href="index.html#featured">Featured properties</a><a href="properties.html">All properties</a><a href="index.html#faq">FAQs</a></nav>
+      <div class="footer-contact"><h2>Get in touch</h2><span>Baner Road, Pune, Maharashtra 411045</span><a href="tel:+919876543210">+91 98765 43210</a><a href="mailto:you@example.com">you@example.com</a><a href="contact.html">Contact our team →</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Nebula Nest. All rights reserved.</p><p>Property information is sample content for demonstration.</p></div>
+  </footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <script>
+    const listingCards = [...document.querySelectorAll(".property-card")];
+    const listingControls = {
+      query: document.getElementById("listing-query"),
+      area: document.getElementById("listing-area"),
+      type: document.getElementById("listing-type"),
+      price: document.getElementById("listing-price"),
+      count: document.getElementById("results-count"),
+      empty: document.getElementById("empty-state")
+    };
+    let activeDeal = "All";
+
+    function setActiveDeal(deal) {
+      activeDeal = deal;
+      document.querySelectorAll(".deal-choice").forEach(button => {
+        const selected = button.dataset.deal === deal;
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+
+    function filterListings() {
+      const query = listingControls.query.value.trim().toLowerCase();
+      const area = listingControls.area.value;
+      const type = listingControls.type.value;
+      const range = listingControls.price.value;
+      const [minimum, maximum] = range
+        ? range.split("-").map(value => value ? Number(value) : null)
+        : [null, null];
+      let visible = 0;
+
+      listingCards.forEach(card => {
+        const amount = Number(card.dataset.price);
+        const matches = (activeDeal === "All" || card.dataset.deal === activeDeal)
+          && (!area || card.dataset.area === area)
+          && (!type || card.dataset.type === type)
+          && (!query || card.textContent.toLowerCase().includes(query))
+          && (minimum === null || amount >= minimum)
+          && (maximum === null || amount <= maximum);
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+
+      listingControls.count.textContent = `Showing ${visible} of ${listingCards.length} properties`;
+      listingControls.empty.hidden = visible > 0;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedDeal = params.get("deal");
+    setActiveDeal(["Buy", "Rent"].includes(requestedDeal) ? requestedDeal : "All");
+    [["area", listingControls.area], ["type", listingControls.type], ["price", listingControls.price]].forEach(([key, control]) => {
+      const value = params.get(key);
+      if (value && [...control.options].some(option => option.value === value)) control.value = value;
+    });
+    listingControls.query.value = params.get("q") || "";
+
+    document.querySelectorAll(".deal-choice").forEach(button => {
+      button.addEventListener("click", () => {
+        setActiveDeal(button.dataset.deal);
+        filterListings();
+      });
+    });
+    document.getElementById("property-filters").addEventListener("submit", event => {
+      event.preventDefault();
+      filterListings();
+    });
+    [listingControls.area, listingControls.type, listingControls.price].forEach(control => {
+      control.addEventListener("change", filterListings);
+    });
+    listingControls.query.addEventListener("input", filterListings);
+    document.getElementById("clear-filters").addEventListener("click", () => {
+      setActiveDeal("All");
+      listingControls.query.value = "";
+      listingControls.area.value = "";
+      listingControls.type.value = "";
+      listingControls.price.value = "";
+      filterListings();
+    });
+    document.getElementById("empty-clear").addEventListener("click", () => {
+      document.getElementById("clear-filters").click();
+    });
+
+    const galleryDialog = document.getElementById("property-gallery");
+    const galleryImage = document.getElementById("gallery-image");
+    const galleryTitle = document.getElementById("gallery-title");
+    const galleryLocation = document.getElementById("gallery-location");
+    const galleryCount = document.getElementById("gallery-count");
+    let galleryItems = [];
+    let galleryIndex = 0;
+    let galleryOpener = null;
+
+    function showGalleryImage(index) {
+      galleryIndex = (index + galleryItems.length) % galleryItems.length;
+      const item = galleryItems[galleryIndex];
+      galleryImage.src = item.src;
+      galleryImage.alt = item.alt;
+      galleryTitle.textContent = item.name;
+      galleryLocation.textContent = `${item.location} · ${item.price}`;
+      galleryCount.textContent = `Photo ${galleryIndex + 1} of ${galleryItems.length}`;
+    }
+
+    listingCards.forEach(card => {
+      const trigger = card.querySelector(".gallery-trigger");
+      trigger.addEventListener("click", () => {
+        galleryOpener = trigger;
+        const visibleCards = listingCards.filter(listing => !listing.hidden);
+        galleryItems = visibleCards.map(listing => {
+          const image = listing.querySelector(".gallery-trigger img");
+          return {
+            src: image.getAttribute("src"),
+            alt: image.alt,
+            name: listing.querySelector("h2").textContent.trim(),
+            location: listing.querySelector(".location").textContent.trim(),
+            price: listing.querySelector(".price").textContent.trim()
+          };
+        });
+        showGalleryImage(visibleCards.indexOf(card));
+        galleryDialog.showModal();
+      });
+    });
+
+    document.querySelector(".gallery-close").addEventListener("click", () => galleryDialog.close());
+    document.querySelector(".gallery-previous").addEventListener("click", () => showGalleryImage(galleryIndex - 1));
+    document.querySelector(".gallery-next").addEventListener("click", () => showGalleryImage(galleryIndex + 1));
+    galleryDialog.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showGalleryImage(galleryIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showGalleryImage(galleryIndex + 1);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        galleryDialog.close();
+      }
+    });
+    galleryDialog.addEventListener("close", () => {
+      if (galleryOpener) galleryOpener.focus();
+    });
+    galleryDialog.addEventListener("click", event => {
+      if (event.target === galleryDialog) galleryDialog.close();
+    });
+
+    filterListings();
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("has-reveal");
+      const pageObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            pageObserver.unobserve(entry.target);
+          }
+        });
+      }, {threshold:0.12,rootMargin:"0px 0px -32px 0px"});
+      document.querySelectorAll("[data-reveal]").forEach(section => pageObserver.observe(section));
+    }
+    const backToTopButton = document.getElementById("back-to-top");
+    let scrollUpdateScheduled = false;
+    function scheduleBackToTopUpdate() {
+      if (scrollUpdateScheduled) return;
+      scrollUpdateScheduled = true;
+      requestAnimationFrame(() => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const threshold = Math.min(450, Math.max(80, maxScroll - 24));
+        backToTopButton.classList.toggle("is-visible", window.scrollY > threshold);
+        scrollUpdateScheduled = false;
+      });
+    }
+    window.addEventListener("scroll", scheduleBackToTopUpdate, {passive:true});
+    window.addEventListener("resize", scheduleBackToTopUpdate);
+    scheduleBackToTopUpdate();
+    backToTopButton.addEventListener("click", () => {
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      window.scrollTo({top:0,behavior});
+    });
+  </script>
+</body>
+</html>
